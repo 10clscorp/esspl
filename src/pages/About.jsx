@@ -55,10 +55,10 @@ function Timeline() {
 
 export default function About() {
   const [leaders, setLeaders] = useState([])
-  const [metrics, setMetrics] = useState([
-    { to: 14200, suffix: '+', label: 'Assets tracked live' },
+  const [metrics] = useState([
+    { to: '24/7', label: 'Central SOC monitoring' },
     { to: 10, suffix: '+', label: 'Years in the field' },
-    { to: 214, suffix: '', label: 'Cameras at PSL venues' },
+    { to: 'Nationwide', label: 'Field & dispatch coverage' },
     { to: 100, suffix: '%', label: 'Rental hardware warranty' }
   ])
 
@@ -69,23 +69,6 @@ export default function About() {
       .then(d => {
         if (Array.isArray(d?.leadership) && d.leadership.length > 0) {
           setLeaders(d.leadership.filter(l => l.is_active === 1 || l.is_active === true || l.is_active === undefined))
-        }
-      })
-      .catch(() => {})
-
-    // Fetch stats
-    fetch('/api/v1/stats')
-      .then(r => r.json())
-      .then(d => {
-        if (Array.isArray(d?.stats) && d.stats.length > 0) {
-          const active = d.stats.filter(s => s.is_active === 1 || s.is_active === true)
-          if (active.length > 0) {
-            setMetrics(active.map(s => ({
-              to: Number(s.value) || 0,
-              suffix: s.unit || '',
-              label: s.label
-            })))
-          }
         }
       })
       .catch(() => {})
@@ -190,8 +173,8 @@ export default function About() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             {metrics.map((m, i) => (
               <Reveal key={m.label || i} delay={i * 0.07} className="text-center bg-white border border-line rounded-2xl p-8">
-                <div className="font-display font-extrabold text-ink text-[2.4rem] tracking-tight">
-                  <CountUp to={m.to} suffix={m.suffix} />
+                <div className="font-display font-extrabold text-ink text-[2.2rem] tracking-tight">
+                  {typeof m.to === 'number' ? <CountUp to={m.to} suffix={m.suffix || ''} /> : <span>{m.to}</span>}
                 </div>
                 <div className="text-mute text-[14px] mt-2">{m.label}</div>
               </Reveal>

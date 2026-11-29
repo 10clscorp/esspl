@@ -248,7 +248,7 @@ export default function Careers() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
               {[
                 ['10+ Years', 'Field Engineering'],
-                ['14,200+', 'Active Fleet Assets'],
+                ['24/7', 'SOC & Field Operations'],
                 ['Karachi HQ', 'Central SOC Command'],
                 ['100% Direct', 'Zero Subcontracting'],
               ].map(([val, label]) => (

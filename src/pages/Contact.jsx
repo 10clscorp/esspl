@@ -188,10 +188,10 @@ export default function Contact() {
             <Reveal className="rounded-[20px] overflow-hidden border border-line shadow-[0_18px_50px_-12px_rgba(15,23,42,0.16)] min-h-[380px]">
               <iframe title="ESSPL HQ map" src="https://www.google.com/maps?q=Kawish+Crown,+Shahrah-e-Faisal,+Karachi,+Pakistan&output=embed" loading="lazy" className="w-full h-full min-h-[380px] border-0 block" />
             </Reveal>
-            <Reveal delay={0.1} className="bg-white border border-line rounded-[20px] p-9 md:p-11 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)]">
+            <Reveal delay={0.1} className="bg-white border border-line rounded-[20px] p-6 sm:p-9 md:p-11 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)]">
               <h3 className="font-display font-extrabold text-ink text-[24px] mb-4">Headquarters — Karachi</h3>
               <p className="text-ink2 text-[15px] mb-6">{CORP.address}</p>
-              <div className="grid grid-cols-[150px_1fr] gap-y-3 text-[14.5px] mb-7">
+              <div className="grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-y-2 sm:gap-y-3 text-[14.5px] mb-7">
                 <dt className="font-bold text-ink">Office hours</dt><dd className="m-0 text-ink2">Mon–Sat · 09:00–18:00 PKT</dd>
                 <dt className="font-bold text-ink">Dispatch</dt><dd className="m-0 text-ink2">24/7/365 — <span className="font-display font-bold text-ink tracking-tight">0333-7498240</span></dd>
               </div>

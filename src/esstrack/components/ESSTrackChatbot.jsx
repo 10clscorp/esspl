@@ -64,7 +64,7 @@ export default function ESSTrackChatbot() {
     <>
       <button
         onClick={() => setOpen(!open)}
-        className="fixed bottom-6 right-6 z-40 w-13 h-13 rounded-full bg-electric hover:bg-electric-dark text-white shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-105"
+        className="fixed bottom-22 md:bottom-6 right-4 sm:right-6 z-40 w-13 h-13 rounded-full bg-electric hover:bg-electric-dark text-white shadow-lg flex items-center justify-center transition-all duration-200 hover:scale-105"
         title="ESS-Track Dispatch & Quick Help"
         aria-label="ESS-Track Dispatch & Quick Help"
       >
@@ -72,7 +72,7 @@ export default function ESSTrackChatbot() {
       </button>
 
       {open && (
-        <div className="fixed bottom-22 right-6 z-40 w-80 sm:w-96 bg-white rounded-[16px] shadow-2xl border border-line overflow-hidden flex flex-col h-[480px] text-[13px]">
+        <div className="fixed bottom-38 md:bottom-22 right-4 sm:right-6 z-40 w-[calc(100vw-2rem)] sm:w-96 bg-white rounded-[16px] shadow-2xl border border-line overflow-hidden flex flex-col h-[460px] max-h-[68vh] text-[13px]">
           {/* Header */}
           <div className="bg-white border-b border-line p-4 flex items-center justify-between">
             <div>

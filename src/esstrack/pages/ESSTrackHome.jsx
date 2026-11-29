@@ -66,7 +66,7 @@ export default function ESSTrackHome() {
                 className="rounded-[20px] shadow-[0_18px_50px_-12px_rgba(15,23,42,0.12)] aspect-[4/3]"
               />
               {/* Overlay Telemetry Pill / Portal Direct Link */}
-              <div className="absolute bottom-5 left-5 right-5 p-4 rounded-[14px] bg-white/95 backdrop-blur-md border border-line shadow-md flex items-center justify-between gap-3">
+              <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 p-3 sm:p-4 rounded-[14px] bg-white/95 backdrop-blur-md border border-line shadow-md flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
                 <div>
                   <span className="text-[11px] text-slate-500 uppercase font-bold tracking-wide">Central Control Room</span>
                   <strong className="text-[14px] font-display text-ink block">Karachi Telematics Operations</strong>
@@ -227,7 +227,7 @@ export default function ESSTrackHome() {
                   className="w-full h-auto rounded-[28px] object-cover"
                 />
                 {/* Floating feature tag */}
-                <div className="absolute -bottom-4 -left-6 bg-white p-3.5 rounded-[14px] shadow-lg border border-line text-xs space-y-0.5">
+                <div className="absolute -bottom-4 left-2 sm:-left-6 bg-white p-3.5 rounded-[14px] shadow-lg border border-line text-xs space-y-0.5">
                   <span className="font-bold text-ink block font-display">Engine Cutoff Ready</span>
                   <span className="text-emerald-700 text-[11.5px] font-semibold">Relay Online · Ready</span>
                 </div>

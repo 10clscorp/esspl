@@ -70,7 +70,7 @@ export default function Solutions() {
   return (
     <>
       <PageHero
-        video="./videos/engineer-install.mp4" poster="./img/cctv-engineer.jpg"
+        video="./videos/hero-industrial.mp4" poster="./img/hero-industrial-poster.jpg"
         crumb="Solutions" title="Engineered systems across every operational layer."
         lede="Five disciplines, one accountable team. Surveyed, installed and monitored by ESSPL engineers, backed by our 24/7 Karachi SOC."
         badges={['PTA Licensed', 'SECP Registered', '24/7 SOC']}

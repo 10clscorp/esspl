@@ -65,12 +65,42 @@ export const I = {
 /* ---------- Solutions Nested Data ---------- */
 const SOLUTIONS_NESTED = [
   {
+    id: 'it-software',
+    title: 'Enterprise IT & Software',
+    preview: 'Managed NOC, ERP & Portals',
+    desc: 'Outsourced IT infrastructure AMC, custom B2B web applications, enterprise ERP supply chain, and cloud database administration.',
+    overviewLink: '/it-consultancy',
+    extra: 'Dedicated in-house software engineers and tier-3 infrastructure administrators.',
+    subItems: [
+      {
+        t: 'Managed IT Infrastructure & NOC',
+        d: 'Workstation AMC, server maintenance, rack cabling, and 24/7 uptime monitoring.',
+        to: '/it-consultancy#managed-it',
+      },
+      {
+        t: 'Custom Software & Client Portals',
+        d: 'High-performance web portals, telemetry APIs, and database-driven business software.',
+        to: '/it-consultancy#software-house',
+      },
+      {
+        t: 'Enterprise ERP Solutions',
+        d: 'Tailored ERP systems covering inventory, warehouse supply chain, and HR attendance.',
+        to: '/it-consultancy#erp',
+      },
+      {
+        t: 'Cloud & Database Virtualization',
+        d: 'PostgreSQL optimization, Linux clustering, automated daily snapshots, and firewall hardening.',
+        to: '/it-consultancy#cloud-db',
+      },
+    ],
+  },
+  {
     id: 'physical',
     title: 'Physical Security',
     preview: 'CCTV, Intrusion, DFMD & Patrol',
     desc: 'High-definition Dahua IP topology, perimeter intrusion tripwires, walkthrough gates, and electronic patrol checkpoint verification.',
     overviewLink: '/solutions#physical',
-    extra: 'Installed across 100+ industrial plants, corporate towers, and PSL cricket matches.',
+    extra: 'Installed across industrial plants, corporate towers, and PSL cricket matches.',
     subItems: [
       {
         t: 'CCTV Engineering & IP Cameras',
@@ -100,7 +130,7 @@ const SOLUTIONS_NESTED = [
     preview: 'GPS, Fuel, SVR & Mobile Apps',
     desc: 'PTA-licensed vehicle tracking, ultrasonic ±1% fuel tank dip telemetry, remote immobilizer relays, and dispatch recovery ops.',
     overviewLink: '/solutions#fleet',
-    extra: '14,200+ commercial vehicles, prime movers, and generator tanks live on ESS Track.',
+    extra: 'Commercial vehicles, prime movers, and generator tanks monitored live on ESS Track.',
     subItems: [
       {
         t: 'ESS Fleet GPS Telematics',
@@ -151,36 +181,6 @@ const SOLUTIONS_NESTED = [
         t: 'Extinguisher Supply & Refilling',
         d: 'Certified DCP, CO2, and foam cylinder supply, hydrostatic testing, and replacement AMC.',
         to: '/solutions#fire',
-      },
-    ],
-  },
-  {
-    id: 'it-software',
-    title: 'Enterprise IT & Software',
-    preview: 'Managed NOC, ERP & Portals',
-    desc: 'Outsourced IT infrastructure AMC, custom B2B web applications, enterprise ERP supply chain, and cloud database administration.',
-    overviewLink: '/it-consultancy',
-    extra: 'Dedicated in-house software engineers and tier-3 infrastructure administrators.',
-    subItems: [
-      {
-        t: 'Managed IT Infrastructure & NOC',
-        d: 'Workstation AMC, server maintenance, rack cabling, and 99.9% uptime monitoring.',
-        to: '/it-consultancy#managed-it',
-      },
-      {
-        t: 'Custom Software & Client Portals',
-        d: 'High-performance web portals, telemetry APIs, and database-driven business software.',
-        to: '/it-consultancy#software-house',
-      },
-      {
-        t: 'Enterprise ERP Solutions',
-        d: 'Tailored ERP systems covering inventory, warehouse supply chain, and HR attendance.',
-        to: '/it-consultancy#erp',
-      },
-      {
-        t: 'Cloud & Database Virtualization',
-        d: 'PostgreSQL optimization, Linux clustering, automated daily snapshots, and firewall hardening.',
-        to: '/it-consultancy#cloud-db',
       },
     ],
   },
@@ -377,7 +377,7 @@ export default function Navbar() {
           }`}
         onMouseLeave={handleMouseLeave}
       >
-        <div className="max-w-[1360px] mx-auto px-6 h-[72px] flex items-center justify-between gap-6">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 h-[64px] md:h-[72px] flex items-center justify-between gap-3 sm:gap-6">
           {/* Logo (Automatic light/dark switching) */}
           <Logo light={heroDark} />
 
@@ -504,7 +504,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right Action Buttons */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {/* Search Icon Button */}
             <button
               type="button"
@@ -530,10 +530,10 @@ export default function Navbar() {
               </svg>
             </button>
 
-            {/* Phone Icon Button (Samsara Style) */}
+            {/* Phone Icon Button (Desktop/Tablet) */}
             <a
               href="tel:+922134330887"
-              className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all hover:opacity-80 cursor-pointer ${heroDark ? 'text-white hover:bg-white/10' : 'text-slate-700 hover:bg-slate-100'
+              className={`hidden sm:flex h-9 w-9 items-center justify-center rounded-lg transition-all hover:opacity-80 cursor-pointer ${heroDark ? 'text-white hover:bg-white/10' : 'text-slate-700 hover:bg-slate-100'
                 }`}
               aria-label="Call ESSPL"
               title="Call ESSPL: +92 21 34330887"
@@ -554,10 +554,10 @@ export default function Navbar() {
               </svg>
             </a>
 
-            {/* Portal Link */}
+            {/* Portal Link (Desktop/Tablet) */}
             <Link
               to="/portal"
-              className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-display font-medium text-[13.5px] transition-colors ${heroDark
+              className={`hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-display font-medium text-[13.5px] transition-colors ${heroDark
                   ? 'text-slate-300 hover:text-white hover:bg-white/10'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                 }`}
@@ -880,74 +880,74 @@ export default function Navbar() {
                 {mobileSection === 'solutions' && (
                   <div className="pl-4 pr-2 pb-2 space-y-1 bg-slate-50 rounded mb-2">
                     <Link
+                      to="/it-consultancy"
+                      onClick={() => setOpen(false)}
+                      className="flex py-2 text-[13.5px] font-semibold text-electric items-center justify-between"
+                    >
+                      <span>Enterprise IT &amp; Software</span>
+                    </Link>
+                    <Link
                       to="/solutions#physical"
+                      onClick={() => setOpen(false)}
                       className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric"
                     >
-                      Physical Security & CCTV
+                      Physical Security &amp; CCTV
                     </Link>
                     <Link
                       to="/solutions#fleet"
+                      onClick={() => setOpen(false)}
                       className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric"
                     >
-                      Fleet & Fuel Telematics
+                      Fleet &amp; Fuel Telematics
                     </Link>
                     <Link
                       to="/solutions#fire"
+                      onClick={() => setOpen(false)}
                       className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric"
                     >
-                      Fire Detection & Life Safety
-                    </Link>
-                    <Link
-                      to="/it-consultancy"
-                      className="block py-2 text-[13.5px] font-semibold text-electric flex items-center justify-between"
-                    >
-                      <span>Enterprise IT & Software</span>
-                      <span className="text-[10px] uppercase bg-sky-100 text-electric px-1.5 py-0.5 rounded font-bold">
-                        Dedicated
-                      </span>
+                      Fire Detection &amp; Life Safety
                     </Link>
                   </div>
                 )}
               </div>
 
               {/* ESS-Track Mobile Direct */}
-              <div className="border-b border-line py-2">
+              <div className="border-t border-slate-200 py-2 px-3">
                 <Link
                   to="/ess-track"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between py-2.5 font-display font-bold text-[15px] text-ink"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between py-2 font-display font-bold text-[15px] text-ink"
                 >
                   <span>ESS-Track Telematics</span>
-                  <span className="text-[11px] font-semibold text-mute bg-paper border border-line px-2 py-0.5 rounded">PTA</span>
                 </Link>
-                <div className="grid grid-cols-2 gap-2 pb-2">
+                <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pb-1">
                   <Link
                     to="/ess-track/packages"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => setOpen(false)}
                     className="text-[13px] text-mute py-1 hover:text-[#D46916]"
                   >
-                    Packages & Pricing
+                    Packages &amp; Pricing
                   </Link>
                   <Link
                     to="/ess-track/hardware"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => setOpen(false)}
                     className="text-[13px] text-mute py-1 hover:text-[#D46916]"
                   >
                     Hardware Specs
                   </Link>
                   <Link
                     to="/ess-track/stories"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => setOpen(false)}
                     className="text-[13px] text-mute py-1 hover:text-[#D46916]"
                   >
                     Recovery Cases
                   </Link>
                   <Link
                     to="/ess-track/contact"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => setOpen(false)}
                     className="text-[13px] text-mute py-1 hover:text-[#D46916]"
                   >
-                    Contact & Booking
+                    Contact &amp; Booking
                   </Link>
                 </div>
               </div>
@@ -1012,10 +1012,11 @@ export default function Navbar() {
                     </Link>
                     <Link
                       to="/careers"
-                      className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric flex items-center justify-between"
+                      onClick={() => setOpen(false)}
+                      className="flex py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric items-center justify-between gap-2"
                     >
-                      <span>Careers & Job Openings</span>
-                      <span className="text-[11.5px] font-semibold text-emerald-700">
+                      <span>Careers &amp; Job Openings</span>
+                      <span className="text-[11.5px] font-semibold text-emerald-700 shrink-0">
                         We're Hiring
                       </span>
                     </Link>
@@ -1052,10 +1053,11 @@ export default function Navbar() {
                 href="https://esstrack.esspl.com.pk/login"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="drawer-link flex items-center justify-between py-3 px-3 rounded font-medium text-[15px] text-electric hover:bg-slate-50 border-t border-slate-200"
+                onClick={() => setOpen(false)}
+                className="drawer-link flex items-center justify-between gap-2 py-3 px-3 rounded font-medium text-[15px] text-electric hover:bg-slate-50 border-t border-slate-200"
               >
                 <span>ESS Track Portal Login</span>
-                <span className="text-[11px] bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded font-medium">esstrack.esspl.com.pk ↗</span>
+                <span className="text-[12px] font-semibold text-electric shrink-0">↗</span>
               </a>
               <Link
                 to="/portal"

@@ -42,11 +42,11 @@ function useHeroIntro(ref) {
   }, [])
 }
 
-const WORDS = ['CRITICAL INFRASTRUCTURE.', 'COMMERCIAL FLEETS.', 'ENTERPRISE OPERATIONS.']
+const WORDS = ['SOFTWARE & CLOUD.', 'IT INFRASTRUCTURE.', 'ENTERPRISE ERP.', 'SECURITY SYSTEMS.']
 
 const SERVICES = [
   { n: '01', t: 'Integrated Physical Security', d: 'Dahua CCTV engineering, intrusion & burglar alarms, walk-through gates and guard patrol verification — one designed perimeter, zero handovers.', img: './img/soc-wall.jpg', to: '/solutions#physical', tag: 'Design · Install · Monitor' },
-  { n: '02', t: 'Fleet Telematics · ESS Track', d: 'PTA-licensed GPS tracking with live maps, geofences, tamper detection, stolen-vehicle recovery and iOS/Android command apps.', img: './img/fleet-highway.jpg', to: '/solutions#fleet', tag: '14,200+ assets live' },
+  { n: '02', t: 'Fleet Telematics · ESS Track', d: 'PTA-licensed GPS tracking with live maps, geofences, tamper detection, stolen-vehicle recovery and iOS/Android command apps.', img: './img/fleet-highway.jpg', to: '/solutions#fleet', tag: '24/7 Live Tracking' },
   { n: '03', t: 'Generator & Fuel Telematics', d: 'Ultrasonic tank sensing, fuel-theft alert logic and genset health telemetry — every litre accounted for, down to the last drop.', img: './img/genset.jpg', to: '/solutions#fuel', tag: 'Theft logic armed' },
   { n: '04', t: 'Fire Protection & Life Safety', d: 'NFPA-aligned detection, suppression, fire risk audits and certified extinguisher supply & refilling.', img: './img/fire-panel.jpg', to: '/solutions#fire', tag: 'NFPA 72 / 10 / 101' },
   { n: '05', t: 'Managed CCTV Rental', d: 'Zero-CapEx surveillance with 100% hardware replacement warranty and rapid swap-out SLA for multi-site enterprises.', img: './img/cctv-engineer.jpg', to: '/solutions#rental', tag: 'Zero CapEx' },
@@ -87,6 +87,250 @@ const ECOSYSTEM_STREAMS = [
     to: '/solutions#physical',
   },
 ]
+
+const IT_SERVICES = [
+  {
+    num: '01',
+    tag: 'Infrastructure & AMC',
+    title: 'Managed Outsourced IT Infrastructure',
+    img: './img/it/it-server-software.jpg',
+    stack: 'Windows Server · Linux · MikroTik · Cisco · PfSense',
+    desc: 'End-to-end administration of corporate networks, workstations, firewalls, and server infrastructure.',
+    points: [
+      'Windows Server & Linux System Administration',
+      'MikroTik, Cisco & PfSense Firewall Management',
+      'IPSec & WireGuard Site-to-Site VPNs',
+      'NOC Monitoring, Patching & Helpdesk Ticketing',
+    ],
+  },
+  {
+    num: '02',
+    tag: 'Tailored Software',
+    title: 'Custom Software House & Integration',
+    img: './img/it/it-software-house.jpg',
+    stack: 'React · Node.js · Python · PostgreSQL · REST & GraphQL',
+    desc: 'Custom web applications, B2B client portals, and API integrations built on modern full-stack technologies.',
+    points: [
+      'React, Next.js & Tailwind CSS Frontend Engineering',
+      'Node.js, Python (Django/FastAPI) & Go Backends',
+      'REST, GraphQL & WebSocket API Gateways',
+      'Docker Containers & Automated CI/CD Pipelines',
+    ],
+  },
+  {
+    num: '03',
+    tag: 'Enterprise Operations',
+    title: 'Enterprise ERP Implementation',
+    img: './img/it/it-erp-dashboard.jpg',
+    stack: 'Inventory · Procurement · Payroll · Analytics Dashboards',
+    desc: 'Modular ERP systems covering inventory, procurement workflows, workforce attendance, and financial reporting.',
+    points: [
+      'Warehouse Inventory, Barcode & RFID Modules',
+      'Procurement, Purchase Orders & GRN Workflows',
+      'Biometric Attendance & Payroll Integration',
+      'Role-Based Access & Executive Reporting',
+    ],
+  },
+  {
+    num: '04',
+    tag: 'Cloud & Hosting',
+    title: 'Cloud Infrastructure & Virtualization',
+    img: './img/it/it-cloud-servers.jpg',
+    stack: 'VMware · Proxmox · Hyper-V · Docker · Encrypted DR',
+    desc: 'High-availability cloud deployments and on-premises server virtualization designed for continuous uptime.',
+    points: [
+      'VMware vSphere, Proxmox & Hyper-V Virtualization',
+      'Hybrid On-Premises & Cloud Server Hosting',
+      'Docker & Container Orchestration Environments',
+      'Automated Encrypted Backups & Disaster Recovery',
+    ],
+  },
+  {
+    num: '05',
+    tag: 'Data Engineering',
+    title: 'Database Architecture & DBA Services',
+    img: './img/it/it-database-audit.jpg',
+    stack: 'PostgreSQL · Microsoft SQL Server · MySQL · Redis',
+    desc: 'Database architecture, query tuning, high-availability clustering, and automated recovery for enterprise workloads.',
+    points: [
+      'PostgreSQL, Microsoft SQL Server & MySQL',
+      'Redis Caching & Query Index Optimization',
+      'High-Availability Clustering & Auto Failover',
+      'Point-in-Time Recovery (PITR) & Audit Trails',
+    ],
+  },
+  {
+    num: '06',
+    tag: 'Security & Compliance',
+    title: 'IT Auditing & Vulnerability Review',
+    img: './img/it/it-network-rack.jpg',
+    stack: 'Penetration Testing · Active Directory · Firewall Audits',
+    desc: 'Technical security audits across internal networks, server configurations, access controls, and firewall policies.',
+    points: [
+      'Network & External Vulnerability Scanning',
+      'Active Directory & Privilege Access Audits',
+      'Firewall Rule & Open-Port Security Reviews',
+      'System Hardening & Compliance Reporting',
+    ],
+  },
+]
+
+function ITServicesShowcase() {
+  const [active, setActive] = useState(0)
+  const current = IT_SERVICES[active]
+
+  return (
+    <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      {/* Left: Interactive Service Selector */}
+      <div className="lg:col-span-5 space-y-2.5">
+        {IT_SERVICES.map((svc, idx) => {
+          const isSelected = active === idx
+          return (
+            <div key={svc.num} className="rounded-2xl overflow-hidden transition-all">
+              <button
+                type="button"
+                onClick={() => setActive(idx)}
+                className={`w-full text-left p-5 rounded-2xl border transition-all duration-200 flex items-start gap-4 cursor-pointer ${
+                  isSelected
+                    ? 'bg-white border-electric/50 shadow-[0_12px_30px_-10px_rgba(29,78,216,0.18)]'
+                    : 'bg-white/60 hover:bg-white border-line/80 hover:border-slate-300'
+                }`}
+              >
+                <span
+                  className={`font-display font-bold text-[15px] tracking-tight mt-0.5 transition-colors ${
+                    isSelected ? 'text-electric' : 'text-slate-400'
+                  }`}
+                >
+                  {svc.num}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-0.5">
+                    {svc.tag}
+                  </div>
+                  <div
+                    className={`font-display font-bold text-[16.5px] leading-snug transition-colors ${
+                      isSelected ? 'text-ink' : 'text-ink2'
+                    }`}
+                  >
+                    {svc.title}
+                  </div>
+                </div>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  className={`w-4 h-4 shrink-0 mt-1.5 transition-all ${
+                    isSelected ? 'text-electric translate-x-0.5' : 'text-slate-300'
+                  }`}
+                >
+                  {I.arrow}
+                </svg>
+              </button>
+
+              {/* Mobile Inline Expandable Detail */}
+              {isSelected && (
+                <div className="lg:hidden mt-2 bg-white border border-line rounded-2xl p-5 space-y-4 shadow-sm">
+                  <p className="text-mute text-[14px] leading-relaxed">{svc.desc}</p>
+                  <ul className="space-y-2">
+                    {svc.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2.5 text-[13.5px] text-ink2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5 text-electric shrink-0 mt-1">
+                          {I.check}
+                        </svg>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="pt-3 border-t border-line flex items-center justify-between gap-3 flex-wrap">
+                    <span className="text-[12px] font-medium text-slate-500">{svc.stack}</span>
+                    <Link
+                      to="/it-consultancy"
+                      className="inline-flex items-center gap-1.5 font-display font-bold text-[13px] text-electric"
+                    >
+                      <span>Explore service</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5">{I.arrow}</svg>
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Right: Live Detail Panel (Desktop) */}
+      <div className="hidden lg:block lg:col-span-7 bg-white border border-line rounded-[22px] overflow-hidden shadow-[0_18px_50px_-14px_rgba(15,23,42,0.12)]">
+        <div className="relative h-[240px] overflow-hidden bg-navy">
+          <img
+            key={current.num}
+            src={current.img}
+            alt={current.title}
+            className="w-full h-full object-cover transition-transform duration-500"
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(180deg, rgba(11,25,44,0.15) 0%, rgba(11,25,44,0.82) 100%)' }}
+          />
+          <div className="absolute bottom-5 left-7 right-7 flex items-end justify-between gap-4">
+            <div>
+              <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-sky-300 block mb-1">
+                {current.num} · {current.tag}
+              </span>
+              <h3 className="font-display font-extrabold text-white text-[24px] leading-tight">
+                {current.title}
+              </h3>
+            </div>
+          </div>
+        </div>
+
+        <div className="p-8 space-y-6">
+          <p className="text-ink2 text-[15.5px] leading-relaxed">
+            {current.desc}
+          </p>
+
+          <div>
+            <span className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-slate-400 block mb-3">
+              Key Capabilities &amp; Deliverables
+            </span>
+            <ul className="grid sm:grid-cols-2 gap-3">
+              {current.points.map((pt) => (
+                <li key={pt} className="flex items-start gap-2.5 text-[13.5px] text-ink2 bg-paper/80 border border-line/70 rounded-xl p-3.5">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4 text-electric shrink-0 mt-0.5">
+                    {I.check}
+                  </svg>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="pt-5 border-t border-line flex items-center justify-between gap-4 flex-wrap">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 block">Technology Stack</span>
+              <span className="text-[13px] font-semibold text-ink2">{current.stack}</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <Link
+                to="/it-consultancy"
+                className="bg-electric hover:bg-electric-dark text-white font-display font-bold text-[13.5px] px-5 py-2.5 rounded-[10px] inline-flex items-center gap-2 transition-colors"
+              >
+                <span>View Full Specs</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5">{I.arrow}</svg>
+              </Link>
+              <Link
+                to="/contact"
+                className="bg-paper hover:bg-slate-200/70 text-ink font-display font-bold text-[13.5px] px-5 py-2.5 rounded-[10px] border border-line transition-colors"
+              >
+                Request Proposal
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 function EcosystemHorizon() {
   return (
@@ -265,7 +509,7 @@ function ProductRail() {
     <div className="relative">
       <div ref={railRef} className="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 -mx-6 px-6">
         {items.slice(0, 8).map((p, i) => (
-          <Reveal key={p.model} delay={Math.min(i * 0.06, 0.3)} className="snap-start shrink-0 w-[300px]">
+          <Reveal key={p.model} delay={Math.min(i * 0.06, 0.3)} className="snap-start shrink-0 w-[80vw] max-w-[300px]">
             <div className="bg-white border border-line rounded-2xl overflow-hidden shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_50px_-12px_rgba(15,23,42,0.16)] hover:-translate-y-1.5 transition-all duration-300 h-full flex flex-col">
               <div className="aspect-[16/10] bg-[#F5F7FA] overflow-hidden border-b border-line">
                 <img
@@ -303,11 +547,11 @@ export default function Home() {
 
   const heroSection = useCMSSection('home', 'hero', {
     badge: 'CRITICAL ENTERPRISE DEFENSE · PAKISTAN',
-    videoUrl: './videos/hero-industrial.mp4',
+    videoUrl: './videos/hero-IT-main.mp4',
     headlinePrefix: 'SECURING PAKISTAN’S',
     subheadline: 'The integrated security and telematics platform built for Pakistani enterprise. PTA-licensed GPS tracking, Dahua physical surveillance, and 24/7 human command verification.',
     ctaPrimary: { text: 'Request Security Audit', link: '/contact' },
-    ctaSecondary: { text: 'Explore ESS Track', link: '/solutions#fleet' }
+    ctaSecondary: { text: 'Explore ESS Track', link: '/ess-track' }
   })
 
   const marqueeSection = useCMSSection('home', 'marquee', { is_visible: true })
@@ -370,17 +614,17 @@ export default function Home() {
       {/* ================= HERO (SAMSARA-STYLE MONUMENTAL BANNER) ================= */}
       {heroSection?.isVisible !== false && (
         <VideoBg
-          src={heroContent.videoUrl || './videos/hero-industrial.mp4'}
-          poster="./img/hero-industrial-poster.jpg"
+          src={heroContent.videoUrl && heroContent.videoUrl !== './videos/hero-industrial.mp4' ? heroContent.videoUrl : './videos/hero-IT-main.mp4'}
+          poster="./img/it/it-cloud-servers.jpg"
           scrubScale
-          overlayStyle={{ background: 'linear-gradient(180deg, rgba(11,25,44,0.84) 0%, rgba(11,25,44,0.52) 45%, rgba(11,25,44,0.92) 100%)' }}
-          className="-mt-[76px] min-h-[105svh] flex items-center"
+          overlayStyle={{ background: 'linear-gradient(180deg, rgba(11,25,44,0.63) 0%, rgba(11,25,44,0.39) 45%, rgba(11,25,44,0.69) 100%)' }}
+          className="-mt-[76px] min-h-[92svh] md:min-h-[105svh] flex items-center"
         >
-          <div ref={heroRef} className="w-full max-w-[1240px] mx-auto px-6 pt-[160px] pb-[95px] text-center text-white flex flex-col items-center justify-center" style={{ textAlign: 'center', width: '100%', margin: '0 auto' }}>
-            <h1 className="hero-el font-hero font-black tracking-[-0.03em] uppercase leading-[0.96] text-[clamp(2.6rem,6.8vw,5.5rem)] text-white text-center w-full max-w-[1150px] mx-auto" style={{ textAlign: 'center', width: '100%', margin: '0 auto' }}>
+          <div ref={heroRef} className="w-full max-w-[1240px] mx-auto px-5 sm:px-6 pt-[115px] md:pt-[160px] pb-[70px] md:pb-[95px] text-center text-white flex flex-col items-center justify-center" style={{ textAlign: 'center', width: '100%', margin: '0 auto' }}>
+            <h1 className="hero-el font-hero font-black tracking-[-0.03em] uppercase leading-[0.98] md:leading-[0.96] text-[clamp(2.1rem,6.8vw,5.5rem)] text-white text-center w-full max-w-[1150px] mx-auto" style={{ textAlign: 'center', width: '100%', margin: '0 auto' }}>
               <span className="block overflow-hidden text-center w-full" style={{ textAlign: 'center', width: '100%' }}>
                 <span className="hero-line block text-center w-full" style={{ textAlign: 'center', width: '100%' }}>
-                  {heroContent.headlinePrefix || 'SECURING PAKISTAN’S'}
+                  ENGINEERING PAKISTAN’S
                 </span>
               </span>
               <span className="block overflow-hidden mt-1 md:mt-2 pb-1 text-center w-full" style={{ textAlign: 'center', width: '100%' }}>
@@ -390,23 +634,23 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="hero-el text-slate-200 text-[17px] md:text-[20px] max-w-[740px] mx-auto mt-5 mb-8 leading-relaxed font-normal text-center w-full" style={{ textAlign: 'center', margin: '20px auto 32px', width: '100%' }}>
-              {heroContent.subheadline || 'The integrated security and telematics platform built for Pakistani enterprise. PTA-licensed GPS tracking, Dahua physical surveillance, and 24/7 human command verification.'}
+            <p className="hero-el text-slate-200 text-[15.5px] sm:text-[17px] md:text-[20px] max-w-[740px] mx-auto mt-4 md:mt-5 mb-7 md:mb-8 leading-relaxed font-normal text-center w-full" style={{ textAlign: 'center', margin: '18px auto 28px', width: '100%' }}>
+              Enterprise IT infrastructure, custom software development, modular ERP systems, and integrated security platforms engineered for Pakistani organizations.
             </p>
 
-            <div className="hero-el flex gap-4 justify-center items-center flex-wrap mx-auto" style={{ margin: '0 auto', justifyContent: 'center' }}>
+            <div className="hero-el flex gap-3 sm:gap-4 justify-center items-center flex-wrap mx-auto w-full sm:w-auto" style={{ margin: '0 auto', justifyContent: 'center' }}>
               <Link
-                to={heroContent.ctaPrimary?.link || '/contact'}
-                className="bg-electric hover:bg-electric-dark text-white font-display font-bold text-[16px] px-8 py-4 rounded-[8px] inline-flex items-center gap-2.5 shadow-[0_12px_28px_-6px_rgba(29,78,216,0.35)] hover:-translate-y-0.5 transition-all"
+                to="/contact"
+                className="w-full sm:w-auto justify-center bg-electric hover:bg-electric-dark text-white font-display font-bold text-[15px] sm:text-[16px] px-7 py-3.5 sm:px-8 sm:py-4 rounded-[8px] inline-flex items-center gap-2.5 shadow-[0_12px_28px_-6px_rgba(29,78,216,0.35)] hover:-translate-y-0.5 transition-all"
               >
-                {heroContent.ctaPrimary?.text || 'Request Security Audit'}
+                Schedule IT Consultation
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4">{I.arrow}</svg>
               </Link>
               <Link
-                to={heroContent.ctaSecondary?.link || '/solutions#fleet'}
-                className="bg-white hover:bg-slate-100 text-slate-900 font-display font-bold text-[16px] px-8 py-4 rounded-[8px] inline-flex items-center gap-2.5 shadow-md hover:-translate-y-0.5 transition-all"
+                to="/it-consultancy"
+                className="w-full sm:w-auto justify-center bg-white hover:bg-slate-100 text-slate-900 font-display font-bold text-[15px] sm:text-[16px] px-7 py-3.5 sm:px-8 sm:py-4 rounded-[8px] inline-flex items-center gap-2.5 shadow-md hover:-translate-y-0.5 transition-all"
               >
-                {heroContent.ctaSecondary?.text || 'Explore ESS Track'}
+                Explore IT &amp; Software
               </Link>
             </div>
           </div>
@@ -416,31 +660,57 @@ export default function Home() {
       {marqueeSection?.isVisible !== false && <Marquee />}
 
 
-      {/* ================= PHILOSOPHY ================= */}
-      <section className="py-[110px]">
+      {/* ================= ENTERPRISE IT SERVICES ================= */}
+      <section className="py-[90px] md:py-[110px] bg-paper border-b border-line">
         <div className="max-w-[1280px] mx-auto px-6">
-          <RevealLines className="font-display font-extrabold tracking-[-0.02em] leading-[1.14] text-[clamp(1.8rem,3.8vw,3rem)] text-ink max-w-[1000px] text-balance">
-            <Line>Security fails at handovers.</Line>
-            <Line><span className="text-mute">So we don't hand over. One team surveys,</span></Line>
-            <Line><span className="text-mute">installs, monitors and maintains.</span></Line>
-          </RevealLines>
-          <Reveal delay={0.2} className="mt-8 flex gap-4 flex-wrap">
-            <Link to="/about" className="font-display font-bold text-electric text-[16px] inline-flex items-center gap-2 hover:gap-4 transition-all">Our story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-[18px] h-[18px]">{I.arrow}</svg></Link>
-          </Reveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+            <div className="max-w-[720px]">
+              <RevealLines className="font-display font-extrabold tracking-[-0.02em] leading-[1.08] text-[clamp(1.9rem,3.6vw,3rem)] text-ink text-balance">
+                <Line>Full-stack IT infrastructure,</Line>
+                <Line>software &amp; ERP engineering.</Line>
+              </RevealLines>
+              <Reveal delay={0.1}>
+                <p className="text-mute text-[16.5px] mt-5 leading-relaxed">
+                  Managed IT operations, custom software development, enterprise ERP modules, cloud virtualization, and security auditing delivered under one accountable engineering team.
+                </p>
+              </Reveal>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                to="/it-consultancy"
+                className="bg-electric hover:bg-electric-dark text-white font-display font-bold text-[14px] px-6 py-3 rounded-[10px] inline-flex items-center gap-2 shadow-[0_8px_20px_-6px_rgba(29,78,216,0.32)] hover:-translate-y-0.5 transition-all"
+              >
+                <span>Explore All IT Services</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4">{I.arrow}</svg>
+              </Link>
+              <Link
+                to="/contact"
+                className="bg-white hover:bg-slate-50 text-ink font-display font-bold text-[14px] px-5 py-3 rounded-[10px] border border-line transition-colors"
+              >
+                Request IT Consultation
+              </Link>
+            </div>
+          </div>
+
+          <ITServicesShowcase />
         </div>
       </section>
 
+      {/* ================= ENTERPRISE IT & SOFTWARE SCRUB ================= */}
+      <ImageScrubSection />
+
       {/* ================= SERVICES — sticky deck ================= */}
-      <section className="pb-[110px]">
+      <section className="py-[90px] md:py-[110px]">
         <div className="max-w-[1280px] mx-auto px-6">
           <SectionHead eyebrow="What we engineer" title={'One partner\nfor the full security stack'} lede="From the perimeter fence to the monitoring room: surveyed, installed and maintained by a single accountable team." />
           <div className="relative">
             {servicesList.map((s, i) => (
-              <div key={s.n} className="sticky mb-[4vh]" style={{ top: `${96 + i * 16}px` }}>
+              <div key={s.n} className="md:sticky mb-6 md:mb-[4vh]" style={{ top: `${96 + i * 16}px` }}>
                 <Reveal className="bg-white border border-line rounded-[22px] shadow-[0_18px_50px_-12px_rgba(15,23,42,0.14)] overflow-hidden">
-                  <div className="grid md:grid-cols-2 min-h-[400px]">
-                    <ParallaxImage src={s.img} alt={s.t} className="min-h-[260px]" />
-                    <div className="p-9 md:p-12 flex flex-col justify-center">
+                  <div className="grid md:grid-cols-2 md:min-h-[400px]">
+                    <ParallaxImage src={s.img} alt={s.t} className="min-h-[220px] sm:min-h-[260px]" />
+                    <div className="p-6 sm:p-9 md:p-12 flex flex-col justify-center">
                       <div className="flex items-center justify-between mb-5">
                         <span className="font-display font-bold text-electric text-[18px] tracking-tight">{s.n}</span>
                         <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-slate-400">{s.tag}</span>
@@ -480,10 +750,13 @@ export default function Home() {
       {/* ================= SCRUB GALLERY ================= */}
       <HorizontalScrub
         eyebrow="Field deployments"
-        title="Deployed where failure isn't an option"
+        title="Deployed where uptime and security matter"
         panels={[
-          { img: './img/fleet-highway.jpg', tag: 'TELEMATICS', title: 'Nationwide fleet command', text: '14,200+ assets reporting live to the Karachi SOC — geofences, tamper detection and recovery ops around the clock.' },
-          { img: './img/stadium.jpg', tag: 'EVENT SECURITY', title: 'PSL at National Stadium', text: 'Multi-channel surveillance command, crowd-flow screening and rehearsed emergency response for 30,000+ fans.' },
+          { img: './img/it/it-software-house.jpg', tag: 'SOFTWARE & APIS', title: 'Custom B2B client portals', text: 'Bespoke web applications, REST/GraphQL gateways, and operational dashboards tailored to enterprise workflows.' },
+          { img: './img/it/it-cloud-servers.jpg', tag: 'CLOUD & VIRTUALIZATION', title: 'High-availability server racks', text: 'VMware, Proxmox, and PostgreSQL clusters with automated off-site encrypted disaster recovery.' },
+          { img: './img/it/it-erp-dashboard.jpg', tag: 'ENTERPRISE ERP', title: 'Supply-chain & inventory sync', text: 'Multi-branch warehouse inventory, procurement GRN automation, and biometric payroll integration.' },
+          { img: './img/fleet-highway.jpg', tag: 'TELEMATICS', title: 'Nationwide fleet command', text: 'Commercial fleets and prime movers reporting live to the Karachi SOC — geofences, tamper detection and recovery ops around the clock.' },
+          { img: './img/stadium.jpg', tag: 'EVENT SECURITY', title: 'PSL at National Stadium', text: 'Multi-channel surveillance command, crowd-flow screening and rehearsed emergency response for major stadium fixtures.' },
           { img: './img/cctv-engineer.jpg', tag: 'ENGINEERING', title: 'Installed by our own engineers', text: 'No subcontractor roulette. Surveyed, cabled, commissioned and maintained by ESSPL field teams.' },
           { img: './img/fire-panel.jpg', tag: 'LIFE SAFETY', title: 'Fire protection to code', text: 'NFPA-aligned detection, suppression and certified refilling — with the audit trail to prove it.' },
           { img: './img/screening.jpg', tag: 'SCREENING', title: 'Perimeter screening', text: 'Multi-zone walk-through gates and handheld scanners at stadiums, factories and corporate gates.' },
@@ -494,16 +767,20 @@ export default function Home() {
       {statsSection?.isVisible !== false && (
         <section className="py-[90px] bg-paper border-y border-line">
           <div className="max-w-[1280px] mx-auto px-6 grid grid-cols-2 lg:grid-cols-4 gap-5">
-            {(liveStats || statsSection.content?.stats || [
-              { val: 14200, suffix: '+', label: 'Assets tracked live on ESS Track', prefix: '' },
-              { val: 10, suffix: '+', label: 'Years securing Pakistani enterprise', prefix: '' },
-              { val: 15, suffix: ' min', label: 'Average dispatch response TAT', prefix: '< ' },
-              { val: 100, suffix: '%', label: 'Hardware replacement warranty on rental', prefix: '' }
-            ]).map((st, i) => (
-              <Reveal key={st.label || i} delay={i * 0.08} className="bg-white border border-line rounded-2xl p-7 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] relative overflow-hidden group">
+            {[
+              { val: '24/7', label: 'SOC monitoring & dispatch support' },
+              { val: 10, suffix: '+ Years', label: 'Securing Pakistani enterprise' },
+              { val: 'Nationwide', label: 'Installation & field coverage' },
+              { val: 100, suffix: '%', label: 'Hardware replacement warranty on rental' },
+            ].map((st, i) => (
+              <Reveal key={st.label || i} delay={i * 0.08} className="bg-white border border-line rounded-2xl p-6 sm:p-7 shadow-[0_4px_20px_-2px_rgba(15,23,42,0.05)] relative overflow-hidden group">
                 <span className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-electric to-amber opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="font-display font-extrabold tracking-tight text-ink text-[clamp(1.9rem,3vw,2.6rem)]">
-                  <CountUp to={Number(st.val) || 0} prefix={st.prefix || ''} suffix={st.suffix || ''} />
+                <div className="font-display font-extrabold tracking-tight text-ink text-[clamp(1.6rem,3vw,2.4rem)]">
+                  {typeof st.val === 'number' ? (
+                    <CountUp to={st.val} prefix={st.prefix || ''} suffix={st.suffix || ''} />
+                  ) : (
+                    <span>{st.val}</span>
+                  )}
                 </div>
                 <div className="text-mute text-[14px] mt-1.5">{st.label}</div>
               </Reveal>
@@ -520,9 +797,6 @@ export default function Home() {
           <ProductRail />
         </div>
       </section>
-
-      {/* ================= ENTERPRISE IT & SOFTWARE SCRUB (APPLE-STYLE FRAME SCRUB) ================= */}
-      <ImageScrubSection />
 
       {/* ================= ROI ================= */}
       <section className="py-[85px] bg-paper border-y border-line">
@@ -543,7 +817,7 @@ export default function Home() {
             <Line>Securing PSL Cricket</Line>
             <Line><span className="text-slate-300">at National Stadium Karachi.</span></Line>
           </RevealLines>
-          <Reveal delay={0.15} className="bg-white/[0.94] backdrop-blur-xl rounded-[20px] p-9 md:p-11 shadow-2xl">
+          <Reveal delay={0.15} className="bg-white/[0.94] backdrop-blur-xl rounded-[20px] p-6 sm:p-9 md:p-11 shadow-2xl">
             <span className="inline-block text-[#C25700] text-[12px] font-bold uppercase tracking-[0.14em] mb-4">Reference deployment</span>
             <p className="text-ink2 text-[16px] mb-6">When 30,000+ fans fill a stadium, there is no second take. ESSPL delivered the multi-channel event surveillance command for Pakistan Super League fixtures in Karachi.</p>
             <ul className="space-y-3.5 mb-8">

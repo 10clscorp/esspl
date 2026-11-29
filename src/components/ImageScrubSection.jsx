@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -21,17 +21,7 @@ export default function ImageScrubSection() {
   const imagesRef = useRef([])
   const currentFrameRef = useRef(0)
 
-  // Preload all 120 uncompromised 1080p frames into memory
-  useEffect(() => {
-    const images = []
-    for (let i = 0; i < TOTAL_FRAMES; i++) {
-      const img = new Image()
-      img.src = getFrameSrc(i)
-      images.push(img)
-    }
-    imagesRef.current = images
-  }, [])
-
+  // Preload + Canvas setup in a single layout effect so resizeCanvas always runs in production (non-StrictMode)
   useLayoutEffect(() => {
     const canvas = canvasRef.current
     const container = containerRef.current
@@ -41,19 +31,39 @@ export default function ImageScrubSection() {
 
     // Draw frame maintaining full original resolution and aspect-ratio cover
     const drawFrame = (frameIndex) => {
-      const img = imagesRef.current[frameIndex] || imagesRef.current[0]
+      let img = imagesRef.current[frameIndex]
+      if (!img || !img.complete || img.naturalWidth === 0) {
+        // Fallback to nearest already-loaded frame while network fetch completes
+        for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+          const prev = imagesRef.current[frameIndex - offset]
+          if (prev && prev.complete && prev.naturalWidth > 0) {
+            img = prev
+            break
+          }
+          const next = imagesRef.current[frameIndex + offset]
+          if (next && next.complete && next.naturalWidth > 0) {
+            img = next
+            break
+          }
+        }
+      }
       if (!img || !img.complete || img.naturalWidth === 0) return
 
       const w = canvas.width
       const h = canvas.height
+      if (!w || !h) return
       const imgW = img.naturalWidth
       const imgH = img.naturalHeight
 
-      // Compute cover aspect ratio
-      const scale = Math.max(w / imgW, h / imgH)
+      // Use contain on portrait mobile (w < h) so the full 16:9 laptop fits without side cropping;
+      // use cover on landscape screens (w >= h) for edge-to-edge fill.
+      const isPortrait = w < h
+      const scale = isPortrait ? Math.min(w / imgW, h / imgH) : Math.max(w / imgW, h / imgH)
       const x = (w - imgW * scale) / 2
       const y = (h - imgH * scale) / 2
 
+      ctx.imageSmoothingEnabled = true
+      ctx.imageSmoothingQuality = 'high'
       ctx.clearRect(0, 0, w, h)
       ctx.drawImage(img, x, y, imgW * scale, imgH * scale)
     }
@@ -62,18 +72,28 @@ export default function ImageScrubSection() {
     const resizeCanvas = () => {
       const rect = container.getBoundingClientRect()
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      canvas.width = Math.round(rect.width * dpr)
-      canvas.height = Math.round(window.innerHeight * dpr)
+      canvas.width = Math.max(1, Math.round(rect.width * dpr))
+      canvas.height = Math.max(1, Math.round(window.innerHeight * dpr))
       drawFrame(currentFrameRef.current)
     }
 
-    // Initial first frame draw
-    const firstImg = imagesRef.current[0] || new Image()
-    if (firstImg.complete && firstImg.naturalWidth > 0) {
-      resizeCanvas()
-    } else {
-      firstImg.onload = () => resizeCanvas()
+    // Preload all 120 1080p frames into memory and draw frame 0 as soon as it arrives
+    const images = []
+    for (let i = 0; i < TOTAL_FRAMES; i++) {
+      const img = new Image()
+      img.decoding = 'async'
+      img.onload = () => {
+        if (i === currentFrameRef.current || (i === 0 && currentFrameRef.current === 0)) {
+          drawFrame(currentFrameRef.current)
+        }
+      }
+      img.src = getFrameSrc(i)
+      images.push(img)
     }
+    imagesRef.current = images
+
+    // Always size canvas immediately (never fall back to default 300x150)
+    resizeCanvas()
 
     window.addEventListener('resize', resizeCanvas)
 
@@ -85,7 +105,7 @@ export default function ImageScrubSection() {
         scrollTrigger: {
           trigger: container,
           start: 'top top',
-          end: '+=320%', // Smooth 3.2x scroll distance for steady, high-definition pacing
+          end: () => (window.innerWidth < 768 ? '+=160%' : '+=320%'),
           pin: true,
           scrub: 0.6,
           anticipatePin: 1,
@@ -146,7 +166,8 @@ export default function ImageScrubSection() {
   return (
     <section
       ref={containerRef}
-      className="relative bg-[#CBD5E1] text-slate-900 overflow-hidden w-full"
+      className="relative text-slate-900 overflow-hidden w-full"
+      style={{ background: 'linear-gradient(180deg, #C7D4E8 0%, #BFC8DE 55%, #B1BAD2 100%)' }}
     >
       {/* Pinned Viewport Container */}
       <div className="relative h-screen w-full flex flex-col justify-between overflow-hidden">
@@ -166,16 +187,16 @@ export default function ImageScrubSection() {
         />
 
         {/* Top Minimal Status Header */}
-        <div className="relative z-10 max-w-[1280px] mx-auto px-6 pt-8 w-full flex items-center justify-between">
-          <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-slate-800">
-            Enterprise IT & Software Engineering
+        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 pt-5 sm:pt-8 w-full flex items-center justify-between gap-3">
+          <span className="text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-slate-800 truncate">
+            Enterprise IT &amp; Software Engineering
           </span>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <span className="hidden sm:inline text-[11px] font-semibold uppercase tracking-wider text-slate-600">
               Scroll progress
             </span>
-            <div className="w-24 h-[3px] bg-slate-300/80 rounded-full overflow-hidden">
+            <div className="w-16 sm:w-24 h-[3px] bg-slate-300/80 rounded-full overflow-hidden">
               <div
                 ref={barRef}
                 className="h-full w-full bg-electric origin-left transition-transform duration-75"
@@ -189,23 +210,23 @@ export default function ImageScrubSection() {
         </div>
 
         {/* Center: Full-Section Completion Text Over Slate Grey Overlay (Zero text during scrub) */}
-        <div className="relative z-10 max-w-[1280px] mx-auto px-6 w-full flex-1 flex flex-col justify-center items-center text-center pointer-events-none">
+        <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 w-full flex-1 flex flex-col justify-center items-center text-center pointer-events-none">
           <div
             ref={completedTextRef}
-            className="max-w-[980px] mx-auto w-full px-4 flex flex-col items-center opacity-0 pointer-events-none"
+            className="max-w-[980px] mx-auto w-full px-1 sm:px-4 flex flex-col items-center opacity-0 pointer-events-none"
           >
-            <span className="inline-block text-[12px] font-bold tracking-[0.16em] uppercase text-electric mb-3">
-              Enterprise IT & Software Engineering
+            <span className="inline-block text-[10.5px] sm:text-[12px] font-bold tracking-[0.16em] uppercase text-electric mb-2 sm:mb-3">
+              Enterprise IT &amp; Software Engineering
             </span>
-            <h2 className="font-display font-extrabold text-[clamp(2.1rem,4.2vw,3.5rem)] text-slate-950 tracking-tight leading-[1.08] mb-4">
+            <h2 className="font-display font-extrabold text-[clamp(1.55rem,4.2vw,3.5rem)] text-slate-950 tracking-tight leading-[1.08] mb-2.5 sm:mb-4">
               Connecting physical hardware to business software.
             </h2>
-            <p className="text-slate-700 text-[clamp(15px,1.3vw,17px)] font-normal max-w-[700px] mx-auto leading-relaxed mb-8">
+            <p className="text-slate-700 text-[13.5px] sm:text-[16.5px] font-normal max-w-[700px] mx-auto leading-relaxed mb-4 sm:mb-8">
               Turnkey IT operations, custom B2B client portals, and modular ERP systems, delivered by the same engineering practice that secures your facilities.
             </p>
 
             {/* 4 Minimalist Horizon Cards (Elevated Crisp White on Slate Grey) */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 w-full max-w-[880px] mb-8 text-left">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5 w-full max-w-[880px] mb-5 sm:mb-8 text-left">
               {[
                 ['01', 'Managed IT & NOC', '24/7 SLA Support'],
                 ['02', 'Software House', 'B2B Custom Portals'],
@@ -214,31 +235,31 @@ export default function ImageScrubSection() {
               ].map(([num, title, sub]) => (
                 <div
                   key={num}
-                  className="bg-white/95 backdrop-blur-md border border-slate-300/90 rounded-xl p-4 shadow-[0_4px_16px_-4px_rgba(15,23,42,0.08)] hover:shadow-lg hover:border-blue-400 transition-all group"
+                  className="bg-white/95 backdrop-blur-md border border-slate-300/90 rounded-xl p-3 sm:p-4 shadow-[0_4px_16px_-4px_rgba(15,23,42,0.08)] hover:shadow-lg hover:border-blue-400 transition-all group"
                 >
-                  <span className="font-display font-bold text-[15px] text-electric block mb-1 tracking-tight">{num}</span>
-                  <div className="font-display font-bold text-slate-900 text-[14px] leading-snug group-hover:text-electric transition-colors">{title}</div>
-                  <div className="text-[12px] text-slate-500 mt-0.5">{sub}</div>
+                  <span className="font-display font-bold text-[13px] sm:text-[15px] text-electric block mb-0.5 sm:mb-1 tracking-tight">{num}</span>
+                  <div className="font-display font-bold text-slate-900 text-[12.5px] sm:text-[14px] leading-snug group-hover:text-electric transition-colors">{title}</div>
+                  <div className="text-[11px] sm:text-[12px] text-slate-500 mt-0.5">{sub}</div>
                 </div>
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 pointer-events-auto">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 pointer-events-auto w-full sm:w-auto">
               <Link
                 to="/it-consultancy"
-                className="inline-flex items-center gap-2.5 bg-electric hover:bg-electric-dark text-white font-display font-bold text-[14.5px] px-7 py-3.5 rounded-xl transition-all shadow-[0_8px_20px_-4px_rgba(29,78,216,0.25)] hover:-translate-y-0.5"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-electric hover:bg-electric-dark text-white font-display font-bold text-[13px] sm:text-[14.5px] px-5 py-3 sm:px-7 sm:py-3.5 rounded-xl transition-all shadow-[0_8px_20px_-4px_rgba(29,78,216,0.25)] hover:-translate-y-0.5"
               >
-                Explore All IT & Software Services
+                Explore All IT &amp; Software Services
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4">
                   {I.arrow}
                 </svg>
               </Link>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-display font-semibold text-[14.5px] px-6 py-3.5 rounded-xl border border-slate-300 shadow-sm transition-all hover:-translate-y-0.5"
+              <Link
+                to="/contact"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-slate-800 font-display font-semibold text-[13px] sm:text-[14.5px] px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-xl border border-slate-300 shadow-sm transition-all hover:-translate-y-0.5"
               >
                 Schedule Architecture Consultation
-              </a>
+              </Link>
             </div>
           </div>
         </div>
