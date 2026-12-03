@@ -6,10 +6,249 @@ import SLABookingModal from '../components/SLABookingModal.jsx'
 import ESSTrackChatbot from '../components/ESSTrackChatbot.jsx'
 import { Check, ArrowRight, Star } from 'lucide-react'
 
+const FALLBACK_PACKAGES = [
+  {
+    id: 'rental-silver',
+    plan_type: 'rental',
+    badge: 'Starter',
+    name: 'Basic / Silver',
+    price: 'PKR 14,500',
+    unit: '/Total',
+    popular: 0,
+    breakdown: [
+      ['VTU Unit', 'PKR 0'],
+      ['Installation', 'PKR 2,500'],
+      ['Connection Fee', 'PKR 1,000'],
+      ['Commissioning', 'PKR 1,000'],
+      ['Annual Monitoring', 'PKR 10,000']
+    ],
+    features: [
+      '24/7 Control Room Monitoring',
+      'Call on Geo Fence Alerts',
+      'Vehicle Recovery Help (Police)',
+      'System Upgrades Included',
+      'Remote Vehicle Shutdown',
+      'Data SIM & Cellular Plan Included'
+    ]
+  },
+  {
+    id: 'rental-gold',
+    plan_type: 'rental',
+    badge: 'Most Popular',
+    name: 'Standard / Gold',
+    price: 'PKR 18,500',
+    unit: '/Total',
+    popular: 1,
+    breakdown: [
+      ['VTU Unit', 'PKR 0'],
+      ['Installation', 'PKR 2,500'],
+      ['Connection Fee', 'PKR 2,000'],
+      ['Commissioning', 'PKR 2,000'],
+      ['Annual Monitoring', 'PKR 12,000']
+    ],
+    features: [
+      'All Silver Features Included',
+      'European Technology Software Platform',
+      'Live Telematics Status on Map',
+      'Mileage & Trip Registration',
+      'Engine ON/OFF Alerts',
+      '30 Days Data Cloud History',
+      'Mobile Application for iOS & Android (FREE)'
+    ]
+  },
+  {
+    id: 'rental-platinum',
+    plan_type: 'rental',
+    badge: 'Advanced Security',
+    name: 'Premium / Platinum',
+    price: 'PKR 35,000',
+    unit: '/Total',
+    popular: 0,
+    breakdown: [
+      ['VTU (with Microphone)', 'PKR 15,500'],
+      ['Installation', 'PKR 2,500'],
+      ['Connection Fee', 'PKR 2,000'],
+      ['Commissioning', 'PKR 2,000'],
+      ['Annual Monitoring', 'PKR 13,000']
+    ],
+    features: [
+      'All Gold Features Included',
+      'In-Cabin Voice Monitoring Microphone',
+      'Automated Alert Calls on Bonnet Open',
+      'Automated Alert Calls on Engine ON',
+      'Direct Customer Remote Engine Shutdown',
+      'Preventive Maintenance Reminders',
+      'Dedicated VIP Account Manager'
+    ]
+  },
+  {
+    id: 'rental-fleet',
+    plan_type: 'rental',
+    badge: 'Commercial Fleet',
+    name: 'Corporate Fleet',
+    price: 'PKR 18,500',
+    unit: '/Vehicle',
+    popular: 0,
+    breakdown: [
+      ['Multi-Vehicle Fleet Unit', 'PKR 0'],
+      ['On-Site Installation', 'PKR 2,500'],
+      ['Enterprise Setup', 'PKR 4,000'],
+      ['Annual Fleet Monitoring', 'PKR 12,000']
+    ],
+    features: [
+      '100+ Vehicles Enterprise Dashboard',
+      'Cold-Chain / Reefer Truck Integration',
+      'Live Temperature Telemetry Support',
+      'SLA-Backed 99.9% Uptime Guarantee',
+      'Custom Fleet Reports & ERP API',
+      'Priority Technical Help Desk',
+      'Full Driver & Dispatcher Staff Training'
+    ]
+  },
+  {
+    id: 'device-silver',
+    plan_type: 'device',
+    badge: 'Lifetime Device',
+    name: 'Basic / Silver',
+    price: 'PKR 27,000',
+    unit: '/Total',
+    popular: 0,
+    breakdown: [
+      ['VTU Device Ownership', 'PKR 13,000'],
+      ['Heavy Duty Backup Battery 12v', 'PKR 1,500'],
+      ['Installation Fee', 'PKR 2,500'],
+      ['Annual Monitoring Package', 'PKR 8,000'],
+      ['Commissioning', 'PKR 2,000']
+    ],
+    features: [
+      'Permanent Hardware Ownership',
+      '24/7 Control Room Surveillance',
+      'Geo-fence In/Out Alerts',
+      'Police Recovery Assistance',
+      'Remote Vehicle Shutdown Relay',
+      'Pre-configured Cellular Data SIM'
+    ]
+  },
+  {
+    id: 'device-gold',
+    plan_type: 'device',
+    badge: 'Popular Choice',
+    name: 'Standard / Gold',
+    price: 'PKR 31,000',
+    unit: '/Total',
+    popular: 1,
+    breakdown: [
+      ['VTU Device Ownership', 'PKR 13,000'],
+      ['Backup Battery 12v', 'PKR 1,500'],
+      ['Annual Monitoring', 'PKR 10,000'],
+      ['Installation & Setup', 'PKR 6,500']
+    ],
+    features: [
+      'Permanent Hardware Ownership',
+      'All Silver Features Included',
+      'European Software Engine Access',
+      'Live Real-Time Map Position',
+      'Engine Start & Stop Push Alerts',
+      '30-Day Trip Playback & Speed Charts',
+      'Mobile App (Android & iOS)'
+    ]
+  },
+  {
+    id: 'device-platinum',
+    plan_type: 'device',
+    badge: 'Ultimate Hardware',
+    name: 'Premium / Platinum',
+    price: 'PKR 36,500',
+    unit: '/Total',
+    popular: 0,
+    breakdown: [
+      ['VTU with Mic Hardware', 'PKR 15,500'],
+      ['Backup Battery 12v', 'PKR 1,500'],
+      ['Annual Monitoring', 'PKR 11,000'],
+      ['Installation & Commissioning', 'PKR 8,500']
+    ],
+    features: [
+      'Permanent Hardware Ownership',
+      'All Gold Features Included',
+      'Cabin Audio Listening Capability',
+      'Instant Auto Alerts on Unscheduled Ignition',
+      'Direct Engine Kill from Mobile App',
+      'Dedicated Technical Specialist'
+    ]
+  },
+  {
+    id: 'device-fleet',
+    plan_type: 'device',
+    badge: 'Bulk Purchase',
+    name: 'Corporate Fleet',
+    price: 'PKR 33,000',
+    unit: '/Vehicle',
+    popular: 0,
+    breakdown: [
+      ['Commercial VTU Unit', 'PKR 13,000'],
+      ['Backup Battery 12v', 'PKR 1,500'],
+      ['Annual Fleet Monitoring', 'PKR 12,000'],
+      ['Installation & Setup', 'PKR 6,500']
+    ],
+    features: [
+      'Permanent Hardware Ownership',
+      'Full Enterprise Fleet Control',
+      'Multi-User Role Permissions',
+      'Temperature Sensor Compatibility',
+      'Automated Geofence Dispatch Alerts',
+      'Quarterly Health Inspection'
+    ]
+  },
+  {
+    id: 'device-self',
+    plan_type: 'device',
+    badge: 'Zero Monitoring Fee',
+    name: 'Self-Monitoring',
+    price: 'PKR 25,000',
+    unit: '/Total',
+    popular: 0,
+    breakdown: [
+      ['VTU Device Ownership', 'PKR 13,000'],
+      ['Backup Battery 12v', 'PKR 1,500'],
+      ['Professional Installation', 'PKR 2,500'],
+      ['Annual Server Hosting & SIM', 'PKR 8,000']
+    ],
+    features: [
+      'Direct Mobile App Control Only',
+      'No Central Control Room Interventions',
+      'European Server Tracking Technology',
+      'Instant Relay Engine Cutoff by Owner',
+      'SMS & Push Notifications',
+      'Ideal for Personal & Family Vehicles'
+    ]
+  }
+]
+
+const FALLBACK_ADDONS = [
+  {
+    id: 'addon-dashcam',
+    name: 'Dash Cam Tracker',
+    price: 'PKR 45,000',
+    description: 'Real-time forward audio/video recording with GPS telemetry stamp'
+  },
+  {
+    id: 'addon-ai-dashcam',
+    name: 'AI Dual-Facing Dash Cam',
+    price: 'PKR 120,000',
+    description: 'Advanced ADAS + Driver Fatigue Sensing & Cloud Incident Streaming'
+  },
+  {
+    id: 'addon-temp-sensor',
+    name: 'Digital Temperature Sensor',
+    price: 'PKR 6,500',
+    description: 'Real-time cold-chain & reefer temperature monitoring with cabin alert'
+  }
+]
+
 export default function ESSTrackPackages() {
-  const [packages, setPackages] = useState([])
-  const [addons, setAddons] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [packages, setPackages] = useState(FALLBACK_PACKAGES)
+  const [addons, setAddons] = useState(FALLBACK_ADDONS)
+  const [loading, setLoading] = useState(false)
   const [planType, setPlanType] = useState('rental')
   const [selectedAddons, setSelectedAddons] = useState([])
   const [modalOpen, setModalOpen] = useState(false)
@@ -17,10 +256,10 @@ export default function ESSTrackPackages() {
 
   useEffect(() => {
     fetch('/api/v1/esstrack/packages')
-      .then(r => r.json())
+      .then(r => (r.ok ? r.json() : null))
       .then(d => {
-        if (d.packages) setPackages(d.packages)
-        if (d.addons) setAddons(d.addons)
+        if (d?.packages?.length) setPackages(d.packages)
+        if (d?.addons?.length) setAddons(d.addons)
       })
       .catch(() => {})
       .finally(() => setLoading(false))

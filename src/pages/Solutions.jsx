@@ -65,7 +65,7 @@ export default function Solutions() {
           setFaqs(d.faqs.filter((f) => f.is_active === 1 || f.is_active === true || f.is_active === undefined))
         }
       })
-      .catch(() => {})
+      .catch(() => { })
   }, [])
   return (
     <>
@@ -88,7 +88,7 @@ export default function Solutions() {
           cta={{ to: '/contact', label: 'Request tracker demo' }} />
       </div>
 
-      <Split id="fuel" img="./img/genset.jpg" eyebrow="Generator & fuel telematics" title={'Fuel you can\naccount for.'}
+      <Split id="fuel" img="./img/genset.jpg" eyebrow="Fuel &amp; generator monitoring" title={'Fuel you can\naccount for.'}
         copy="Ultrasonic tank sensing and theft-alert logic for standby power you actually control — down to the litre."
         checks={['Non-contact ultrasonic level sensing (±1%, no tank drilling)', 'Theft logic: sudden drop with genset OFF triggers SMS + SOC call', 'Consumption vs kWh output benchmarking per site', 'Genset health: battery, oil pressure, coolant, auto-start logging']}
         cta={{ to: '/contact', label: 'Talk to an engineer' }} />

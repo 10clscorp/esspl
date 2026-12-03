@@ -8,7 +8,7 @@ import { CORP } from '../data/site.js'
 const SERVICES = [
   ['Integrated Physical Security / CCTV', 'Cameras, alarms, gates, patrol'],
   ['Fleet Telematics — ESS Track', 'GPS tracking, geofence, recovery'],
-  ['Generator & Fuel Monitoring', 'Ultrasonic sensing, theft alerts'],
+  ['Fuel & Generator Monitoring', 'Ultrasonic sensing, theft alerts'],
   ['Fire Protection & Life Safety', 'Detection, suppression, audits'],
   ['Managed CCTV Rental', 'Zero-CapEx, swap-out SLA'],
   ['IT Consultancy & ERP', 'Software, ERP, cloud'],

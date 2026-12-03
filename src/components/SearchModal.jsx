@@ -41,7 +41,7 @@ const SEARCH_DATABASE = [
   },
   {
     type: 'Solution',
-    title: 'Generator & Fuel Telematics',
+    title: 'Fuel & Generator Monitoring',
     desc: 'Ultrasonic tank sensing, fuel theft detection algorithms, and genset health telemetry',
     to: '/solutions#fuel',
     badge: 'Theft Logic',

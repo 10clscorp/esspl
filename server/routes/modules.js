@@ -191,6 +191,20 @@ router.post('/applications', (req, res) => {
   res.status(201).json({ success: true, message: 'Application submitted successfully', id })
 })
 
+router.patch('/applications/:id/status', requireAuth, (req, res) => {
+  const { status } = req.body
+  if (!status) return res.status(400).json({ error: 'Status is required' })
+  db.prepare('UPDATE job_applications SET status = ? WHERE id = ?').run(status, req.params.id)
+  logAudit(req.user.username, 'UPDATE_APPLICATION_STATUS', 'job_applications', req.params.id, `Status set to ${status}`)
+  res.json({ success: true })
+})
+
+router.delete('/applications/:id', requireAuth, (req, res) => {
+  db.prepare('DELETE FROM job_applications WHERE id = ?').run(req.params.id)
+  logAudit(req.user.username, 'DELETE_APPLICATION', 'job_applications', req.params.id, 'Deleted job application')
+  res.json({ success: true })
+})
+
 /* ================= 4. LEADERSHIP ================= */
 router.get('/leadership', (req, res) => {
   const leadership = db.prepare('SELECT * FROM leadership ORDER BY sort_order ASC, created_at DESC').all()

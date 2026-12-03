@@ -1,5 +1,6 @@
 import express from 'express'
 import cors from 'cors'
+import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { initDatabase } from './db.js'
@@ -49,6 +50,19 @@ app.get('/api/v1/health', (req, res) => {
     version: '2.0.0'
   })
 })
+
+// Serve built React frontend (dist/) for production / cPanel
+const distDir = path.join(__dirname, '..', 'dist')
+const distIndex = path.join(distDir, 'index.html')
+if (fs.existsSync(distIndex)) {
+  app.use(express.static(distDir))
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' || req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+      return next()
+    }
+    res.sendFile(distIndex)
+  })
+}
 
 // Initialize DB schema & Start Listener
 initDatabase()

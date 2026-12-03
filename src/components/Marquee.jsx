@@ -45,7 +45,7 @@ export const SERVICES_MARQUEE = [
   },
   {
     num: '07',
-    name: 'GENERATOR & FUEL TELEMETRY',
+    name: 'FUEL & GENERATOR MONITORING',
     subtitle: 'ULTRASONIC SENSING & THEFT LOGIC',
     tag: 'ULTRASONIC MONITORING',
     to: '/solutions#fuel',

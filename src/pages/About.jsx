@@ -15,7 +15,7 @@ const TIMELINE = [
   ['2013', 'Founded in Karachi', 'Electronic Safety & Security begins as an electronic security systems integrator.'],
   ['2015', 'PTA licence + ESS Track', 'Secured the PTA vehicle-tracking licence and launched the ESS Track telematics platform.'],
   ['2018', 'Enterprise networks', 'Multi-branch CCTV and biometric attendance networks for enterprise clients.'],
-  ['2021–24', 'PSL stadium command', 'Stadium surveillance and tactical event-security command for PSL tournaments at National Stadium Karachi.'],
+  ['2021–24', 'PSL exterior monitoring', 'Exterior CCTV camera monitoring outside National Stadium Karachi during PSL tournaments.'],
   ['2026', 'Fuel telematics + rental', 'Generator fuel intelligence and zero-CapEx managed CCTV rental go live.'],
 ]
 

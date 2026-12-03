@@ -15,7 +15,7 @@ export const TRENDING_QUESTIONS = [
     q: 'How does the generator ultrasonic fuel theft system work?',
     answer: 'Ultrasonic sensors mount externally to fuel tanks without drilling. Proprietary theft logic analyzes fuel drop velocity and genset run state, triggering immediate SOC dispatch, SMS alerts, and tamper logs to eliminate pilferage.',
     links: [
-      { title: 'Generator & Fuel Telematics', to: '/solutions#fuel' },
+      { title: 'Fuel & Generator Monitoring', to: '/solutions#fuel' },
       { title: 'Fuel Savings & ROI Calculator', to: '/#roi' },
     ],
   },
@@ -64,7 +64,7 @@ const SEARCHABLE_ITEMS = [
   },
   {
     type: 'Solution',
-    title: 'Generator & Fuel Telematics',
+    title: 'Fuel & Generator Monitoring',
     desc: 'Ultrasonic fuel sensing, theft detection algorithms, and genset telemetry',
     to: '/solutions#fuel',
     keywords: 'fuel theft generator genset ultrasonic tank diesel sensor telemetry liter drain refill',

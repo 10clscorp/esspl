@@ -138,7 +138,7 @@ const SOLUTIONS_NESTED = [
         to: '/solutions#fleet',
       },
       {
-        t: 'Generator & Fuel Telematics',
+        t: 'Fuel & Generator Monitoring',
         d: 'Ultrasonic non-intrusive fuel sensors with real-time drop alerts to eliminate fuel pilferage.',
         to: '/solutions#fuel',
       },

@@ -47,7 +47,7 @@ const WORDS = ['SOFTWARE & CLOUD.', 'IT INFRASTRUCTURE.', 'ENTERPRISE ERP.', 'SE
 const SERVICES = [
   { n: '01', t: 'Integrated Physical Security', d: 'Dahua CCTV engineering, intrusion & burglar alarms, walk-through gates and guard patrol verification — one designed perimeter, zero handovers.', img: './img/soc-wall.jpg', to: '/solutions#physical', tag: 'Design · Install · Monitor' },
   { n: '02', t: 'Fleet Telematics · ESS Track', d: 'PTA-licensed GPS tracking with live maps, geofences, tamper detection, stolen-vehicle recovery and iOS/Android command apps.', img: './img/fleet-highway.jpg', to: '/solutions#fleet', tag: '24/7 Live Tracking' },
-  { n: '03', t: 'Generator & Fuel Telematics', d: 'Ultrasonic tank sensing, fuel-theft alert logic and genset health telemetry — every litre accounted for, down to the last drop.', img: './img/genset.jpg', to: '/solutions#fuel', tag: 'Theft logic armed' },
+  { n: '03', t: 'Fuel & Generator Monitoring', d: 'Ultrasonic tank sensing, fuel-theft alert logic and genset health telemetry — every litre accounted for, down to the last drop.', img: './img/genset.jpg', to: '/solutions#fuel', tag: 'Theft logic armed' },
   { n: '04', t: 'Fire Protection & Life Safety', d: 'NFPA-aligned detection, suppression, fire risk audits and certified extinguisher supply & refilling.', img: './img/fire-panel.jpg', to: '/solutions#fire', tag: 'NFPA 72 / 10 / 101' },
   { n: '05', t: 'Managed CCTV Rental', d: 'Zero-CapEx surveillance with 100% hardware replacement warranty and rapid swap-out SLA for multi-site enterprises.', img: './img/cctv-engineer.jpg', to: '/solutions#rental', tag: 'Zero CapEx' },
   { n: '06', t: 'Identity, Access & Patrol', d: 'uFace302 multi-biometric terminals, centralized attendance and electronic guard-tour verification.', img: './img/screening.jpg', to: '/solutions#physical', tag: '<1s verification' },
@@ -64,7 +64,7 @@ const ECOSYSTEM_STREAMS = [
   },
   {
     num: '02',
-    title: 'Generator & Fuel',
+    title: 'Fuel & Generator Monitoring',
     subtitle: 'Ultrasonic Tank Telemetry',
     stat: '±1% probe precision',
     desc: 'Instant theft drop detection, digital delivery challan validation, and live consumption auditing per kilowatt-hour.',
@@ -119,58 +119,58 @@ const IT_SERVICES = [
   },
   {
     num: '03',
-    tag: 'Enterprise Operations',
-    title: 'Enterprise ERP Implementation',
+    tag: 'Business Software',
+    title: 'Custom ERP Development',
     img: './img/it/it-erp-dashboard.jpg',
-    stack: 'Inventory · Procurement · Payroll · Analytics Dashboards',
-    desc: 'Modular ERP systems covering inventory, procurement workflows, workforce attendance, and financial reporting.',
+    stack: 'Inventory · Billing · HR & Payroll · Reports',
+    desc: 'Tailor-made ERP software built around your company workflows, inventory, invoicing, and daily reporting.',
     points: [
-      'Warehouse Inventory, Barcode & RFID Modules',
-      'Procurement, Purchase Orders & GRN Workflows',
-      'Biometric Attendance & Payroll Integration',
-      'Role-Based Access & Executive Reporting',
+      'Custom Inventory, Stock & Billing Modules',
+      'Purchase Orders, Sales & Supplier Tracking',
+      'Employee Attendance & Payroll Management',
+      'Role-Based Dashboards & PDF/Excel Reports',
     ],
   },
   {
     num: '04',
-    tag: 'Cloud & Hosting',
-    title: 'Cloud Infrastructure & Virtualization',
-    img: './img/it/it-cloud-servers.jpg',
-    stack: 'VMware · Proxmox · Hyper-V · Docker · Encrypted DR',
-    desc: 'High-availability cloud deployments and on-premises server virtualization designed for continuous uptime.',
+    tag: 'Web & Mobile Apps',
+    title: 'Mobile & Web Application Development',
+    img: './img/it/it-database-audit.jpg',
+    stack: 'Android & iOS · Web Apps · Admin Portals · REST APIs',
+    desc: 'Complete Android and iOS mobile apps and responsive web applications with custom backend admin portals.',
     points: [
-      'VMware vSphere, Proxmox & Hyper-V Virtualization',
-      'Hybrid On-Premises & Cloud Server Hosting',
-      'Docker & Container Orchestration Environments',
-      'Automated Encrypted Backups & Disaster Recovery',
+      'Android & iOS Mobile App Development',
+      'Responsive Web Applications & Business Portals',
+      'Complete Backend Admin Dashboards & Databases',
+      'User Authentication, Notifications & API Integration',
     ],
   },
   {
     num: '05',
-    tag: 'Data Engineering',
-    title: 'Database Architecture & DBA Services',
-    img: './img/it/it-database-audit.jpg',
-    stack: 'PostgreSQL · Microsoft SQL Server · MySQL · Redis',
-    desc: 'Database architecture, query tuning, high-availability clustering, and automated recovery for enterprise workloads.',
+    tag: 'Networking & Support',
+    title: 'Office Networking & IT Support',
+    img: './img/it/it-network-rack.jpg',
+    stack: 'Office Wi-Fi · LAN Cabling · Routers · Remote & Onsite Support',
+    desc: 'Structured office cabling, high-speed business Wi-Fi, shared file storage, and responsive day-to-day IT support.',
     points: [
-      'PostgreSQL, Microsoft SQL Server & MySQL',
-      'Redis Caching & Query Index Optimization',
-      'High-Availability Clustering & Auto Failover',
-      'Point-in-Time Recovery (PITR) & Audit Trails',
+      'Structured LAN Cabling & Patch Panel Setup',
+      'Business Wi-Fi, Routers & Switch Configuration',
+      'Workstation Setup, Printers & Shared Storage',
+      'Fast Remote & On-Site Technical Support',
     ],
   },
   {
     num: '06',
-    tag: 'Security & Compliance',
-    title: 'IT Auditing & Vulnerability Review',
+    tag: 'IT Review',
+    title: 'IT Auditing',
     img: './img/it/it-network-rack.jpg',
-    stack: 'Penetration Testing · Active Directory · Firewall Audits',
-    desc: 'Technical security audits across internal networks, server configurations, access controls, and firewall policies.',
+    stack: 'Asset Inventory · User Access · Backups · Audit Reports',
+    desc: 'Practical IT audits covering company hardware, software licenses, user access, and backup readiness.',
     points: [
-      'Network & External Vulnerability Scanning',
-      'Active Directory & Privilege Access Audits',
-      'Firewall Rule & Open-Port Security Reviews',
-      'System Hardening & Compliance Reporting',
+      'Hardware & Software Asset Inventory',
+      'User Accounts & Password Policy Review',
+      'Backup & Data Recovery Verification',
+      'IT Health Report & Action Plan',
     ],
   },
 ]
@@ -182,33 +182,28 @@ function ITServicesShowcase() {
   return (
     <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
       {/* Left: Interactive Service Selector */}
-      <div className="lg:col-span-5 space-y-2.5">
+      <div className="lg:col-span-5 space-y-2">
         {IT_SERVICES.map((svc, idx) => {
           const isSelected = active === idx
           return (
-            <div key={svc.num} className="rounded-2xl overflow-hidden transition-all">
+            <div key={svc.num} className="rounded-xl overflow-hidden transition-all">
               <button
                 type="button"
                 onClick={() => setActive(idx)}
-                className={`w-full text-left p-5 rounded-2xl border transition-all duration-200 flex items-start gap-4 cursor-pointer ${
+                className={`w-full text-left px-5 py-4 rounded-xl border transition-all duration-200 flex items-center justify-between gap-4 cursor-pointer ${
                   isSelected
-                    ? 'bg-white border-electric/50 shadow-[0_12px_30px_-10px_rgba(29,78,216,0.18)]'
-                    : 'bg-white/60 hover:bg-white border-line/80 hover:border-slate-300'
+                    ? 'bg-white border-electric/60 shadow-[0_8px_24px_-10px_rgba(29,78,216,0.16)]'
+                    : 'bg-white/70 hover:bg-white border-line hover:border-slate-300'
                 }`}
               >
-                <span
-                  className={`font-display font-bold text-[15px] tracking-tight mt-0.5 transition-colors ${
-                    isSelected ? 'text-electric' : 'text-slate-400'
-                  }`}
-                >
-                  {svc.num}
-                </span>
                 <div className="flex-1 min-w-0">
-                  <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 mb-0.5">
+                  <div className={`text-[11px] font-semibold uppercase tracking-[0.08em] mb-0.5 ${
+                    isSelected ? 'text-electric' : 'text-slate-500'
+                  }`}>
                     {svc.tag}
                   </div>
                   <div
-                    className={`font-display font-bold text-[16.5px] leading-snug transition-colors ${
+                    className={`font-sans font-semibold text-[15.5px] leading-snug transition-colors ${
                       isSelected ? 'text-ink' : 'text-ink2'
                     }`}
                   >
@@ -219,9 +214,9 @@ function ITServicesShowcase() {
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2.2"
-                  className={`w-4 h-4 shrink-0 mt-1.5 transition-all ${
-                    isSelected ? 'text-electric translate-x-0.5' : 'text-slate-300'
+                  strokeWidth="2"
+                  className={`w-4 h-4 shrink-0 transition-all ${
+                    isSelected ? 'text-electric translate-x-0.5' : 'text-slate-400'
                   }`}
                 >
                   {I.arrow}
@@ -230,8 +225,8 @@ function ITServicesShowcase() {
 
               {/* Mobile Inline Expandable Detail */}
               {isSelected && (
-                <div className="lg:hidden mt-2 bg-white border border-line rounded-2xl p-5 space-y-4 shadow-sm">
-                  <p className="text-mute text-[14px] leading-relaxed">{svc.desc}</p>
+                <div className="lg:hidden mt-2 bg-white border border-line rounded-xl p-5 space-y-4 shadow-sm">
+                  <p className="text-ink2 text-[14.5px] leading-relaxed">{svc.desc}</p>
                   <ul className="space-y-2">
                     {svc.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2.5 text-[13.5px] text-ink2">
@@ -246,10 +241,10 @@ function ITServicesShowcase() {
                     <span className="text-[12px] font-medium text-slate-500">{svc.stack}</span>
                     <Link
                       to="/it-consultancy"
-                      className="inline-flex items-center gap-1.5 font-display font-bold text-[13px] text-electric"
+                      className="inline-flex items-center gap-1.5 font-sans font-semibold text-[13px] text-electric"
                     >
                       <span>Explore service</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5">{I.arrow}</svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-3.5 h-3.5">{I.arrow}</svg>
                     </Link>
                   </div>
                 </div>
@@ -260,7 +255,7 @@ function ITServicesShowcase() {
       </div>
 
       {/* Right: Live Detail Panel (Desktop) */}
-      <div className="hidden lg:block lg:col-span-7 bg-white border border-line rounded-[22px] overflow-hidden shadow-[0_18px_50px_-14px_rgba(15,23,42,0.12)]">
+      <div className="hidden lg:block lg:col-span-7 bg-white border border-line rounded-2xl overflow-hidden shadow-[0_14px_40px_-14px_rgba(15,23,42,0.1)]">
         <div className="relative h-[240px] overflow-hidden bg-navy">
           <img
             key={current.num}
@@ -270,32 +265,32 @@ function ITServicesShowcase() {
           />
           <div
             className="absolute inset-0"
-            style={{ background: 'linear-gradient(180deg, rgba(11,25,44,0.15) 0%, rgba(11,25,44,0.82) 100%)' }}
+            style={{ background: 'linear-gradient(180deg, rgba(11,25,44,0.12) 0%, rgba(11,25,44,0.8) 100%)' }}
           />
           <div className="absolute bottom-5 left-7 right-7 flex items-end justify-between gap-4">
             <div>
-              <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-sky-300 block mb-1">
-                {current.num} · {current.tag}
+              <span className="text-[11.5px] font-semibold uppercase tracking-[0.1em] text-sky-300 block mb-1">
+                {current.tag}
               </span>
-              <h3 className="font-display font-extrabold text-white text-[24px] leading-tight">
+              <h3 className="font-display font-bold text-white text-[23px] tracking-[-0.015em] leading-snug">
                 {current.title}
               </h3>
             </div>
           </div>
         </div>
 
-        <div className="p-8 space-y-6">
-          <p className="text-ink2 text-[15.5px] leading-relaxed">
+        <div className="p-7 space-y-5">
+          <p className="text-ink2 text-[15px] leading-[1.65]">
             {current.desc}
           </p>
 
           <div>
-            <span className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-slate-400 block mb-3">
-              Key Capabilities &amp; Deliverables
+            <span className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-slate-500 block mb-3">
+              Key Deliverables
             </span>
-            <ul className="grid sm:grid-cols-2 gap-3">
+            <ul className="grid sm:grid-cols-2 gap-2.5">
               {current.points.map((pt) => (
-                <li key={pt} className="flex items-start gap-2.5 text-[13.5px] text-ink2 bg-paper/80 border border-line/70 rounded-xl p-3.5">
+                <li key={pt} className="flex items-start gap-2.5 text-[13.5px] text-ink bg-paper border border-line/80 rounded-lg px-3.5 py-2.5">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4 text-electric shrink-0 mt-0.5">
                     {I.check}
                   </svg>
@@ -307,20 +302,20 @@ function ITServicesShowcase() {
 
           <div className="pt-5 border-t border-line flex items-center justify-between gap-4 flex-wrap">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400 block">Technology Stack</span>
-              <span className="text-[13px] font-semibold text-ink2">{current.stack}</span>
+              <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500 block">Core Stack</span>
+              <span className="text-[13px] font-medium text-ink2">{current.stack}</span>
             </div>
             <div className="flex items-center gap-3">
               <Link
                 to="/it-consultancy"
-                className="bg-electric hover:bg-electric-dark text-white font-display font-bold text-[13.5px] px-5 py-2.5 rounded-[10px] inline-flex items-center gap-2 transition-colors"
+                className="bg-electric hover:bg-electric-dark text-white font-sans font-semibold text-[13.5px] px-5 py-2.5 rounded-lg inline-flex items-center gap-2 transition-colors"
               >
                 <span>View Full Specs</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5">{I.arrow}</svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-3.5 h-3.5">{I.arrow}</svg>
               </Link>
               <Link
                 to="/contact"
-                className="bg-paper hover:bg-slate-200/70 text-ink font-display font-bold text-[13.5px] px-5 py-2.5 rounded-[10px] border border-line transition-colors"
+                className="bg-paper hover:bg-slate-200/70 text-ink font-sans font-semibold text-[13.5px] px-5 py-2.5 rounded-lg border border-line transition-colors"
               >
                 Request Proposal
               </Link>
@@ -665,13 +660,13 @@ export default function Home() {
         <div className="max-w-[1280px] mx-auto px-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
             <div className="max-w-[720px]">
-              <RevealLines className="font-display font-extrabold tracking-[-0.02em] leading-[1.08] text-[clamp(1.9rem,3.6vw,3rem)] text-ink text-balance">
+              <RevealLines className="font-display font-bold tracking-[-0.02em] leading-[1.1] text-[clamp(1.85rem,3.2vw,2.65rem)] text-ink text-balance">
                 <Line>Full-stack IT infrastructure,</Line>
                 <Line>software &amp; ERP engineering.</Line>
               </RevealLines>
               <Reveal delay={0.1}>
-                <p className="text-mute text-[16.5px] mt-5 leading-relaxed">
-                  Managed IT operations, custom software development, enterprise ERP modules, cloud virtualization, and security auditing delivered under one accountable engineering team.
+                <p className="text-mute text-[16px] mt-4 leading-relaxed">
+                  Managed IT infrastructure, custom software, web &amp; mobile applications, custom ERP systems, office networking, and IT auditing delivered by one accountable team.
                 </p>
               </Reveal>
             </div>
@@ -679,14 +674,14 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 to="/it-consultancy"
-                className="bg-electric hover:bg-electric-dark text-white font-display font-bold text-[14px] px-6 py-3 rounded-[10px] inline-flex items-center gap-2 shadow-[0_8px_20px_-6px_rgba(29,78,216,0.32)] hover:-translate-y-0.5 transition-all"
+                className="bg-electric hover:bg-electric-dark text-white font-sans font-semibold text-[14px] px-5 py-2.5 rounded-lg inline-flex items-center gap-2 shadow-[0_8px_20px_-6px_rgba(29,78,216,0.28)] hover:-translate-y-0.5 transition-all"
               >
                 <span>Explore All IT Services</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-4 h-4">{I.arrow}</svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="w-4 h-4">{I.arrow}</svg>
               </Link>
               <Link
                 to="/contact"
-                className="bg-white hover:bg-slate-50 text-ink font-display font-bold text-[14px] px-5 py-3 rounded-[10px] border border-line transition-colors"
+                className="bg-white hover:bg-slate-50 text-ink font-sans font-semibold text-[14px] px-5 py-2.5 rounded-lg border border-line transition-colors"
               >
                 Request IT Consultation
               </Link>
@@ -756,7 +751,7 @@ export default function Home() {
           { img: './img/it/it-cloud-servers.jpg', tag: 'CLOUD & VIRTUALIZATION', title: 'High-availability server racks', text: 'VMware, Proxmox, and PostgreSQL clusters with automated off-site encrypted disaster recovery.' },
           { img: './img/it/it-erp-dashboard.jpg', tag: 'ENTERPRISE ERP', title: 'Supply-chain & inventory sync', text: 'Multi-branch warehouse inventory, procurement GRN automation, and biometric payroll integration.' },
           { img: './img/fleet-highway.jpg', tag: 'TELEMATICS', title: 'Nationwide fleet command', text: 'Commercial fleets and prime movers reporting live to the Karachi SOC — geofences, tamper detection and recovery ops around the clock.' },
-          { img: './img/stadium.jpg', tag: 'EVENT SECURITY', title: 'PSL at National Stadium', text: 'Multi-channel surveillance command, crowd-flow screening and rehearsed emergency response for major stadium fixtures.' },
+          { img: './img/stadium.jpg', tag: 'PERIMETER MONITORING', title: 'PSL Outside Stadium Coverage', text: 'Dedicated exterior CCTV camera monitoring outside National Stadium Karachi during major tournament fixtures.' },
           { img: './img/cctv-engineer.jpg', tag: 'ENGINEERING', title: 'Installed by our own engineers', text: 'No subcontractor roulette. Surveyed, cabled, commissioned and maintained by ESSPL field teams.' },
           { img: './img/fire-panel.jpg', tag: 'LIFE SAFETY', title: 'Fire protection to code', text: 'NFPA-aligned detection, suppression and certified refilling — with the audit trail to prove it.' },
           { img: './img/screening.jpg', tag: 'SCREENING', title: 'Perimeter screening', text: 'Multi-zone walk-through gates and handheld scanners at stadiums, factories and corporate gates.' },
@@ -814,21 +809,21 @@ export default function Home() {
       <VideoBg src="./videos/stadium-night.mp4" poster="./img/stadium.jpg" className="py-[130px]">
         <div className="max-w-[1280px] mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
           <RevealLines className="font-display font-extrabold tracking-[-0.02em] leading-[1.06] text-[clamp(2rem,4.2vw,3.4rem)] text-white">
-            <Line>Securing PSL Cricket</Line>
-            <Line><span className="text-slate-300">at National Stadium Karachi.</span></Line>
+            <Line>Exterior Camera Monitoring</Line>
+            <Line><span className="text-slate-300">outside National Stadium Karachi.</span></Line>
           </RevealLines>
           <Reveal delay={0.15} className="bg-white/[0.94] backdrop-blur-xl rounded-[20px] p-6 sm:p-9 md:p-11 shadow-2xl">
-            <span className="inline-block text-[#C25700] text-[12px] font-bold uppercase tracking-[0.14em] mb-4">Reference deployment</span>
-            <p className="text-ink2 text-[16px] mb-6">When 30,000+ fans fill a stadium, there is no second take. ESSPL delivered the multi-channel event surveillance command for Pakistan Super League fixtures in Karachi.</p>
+            <span className="inline-block text-[#C25700] text-[12px] font-bold uppercase tracking-[0.14em] mb-4">PSL reference deployment</span>
+            <p className="text-ink2 text-[16px] mb-6">During Pakistan Super League fixtures in Karachi, ESSPL provides dedicated exterior CCTV camera monitoring outside the stadium.</p>
             <ul className="space-y-3.5 mb-8">
-              {[['Multi-channel surveillance command', 'Synchronized camera matrix with a single operational picture.'], ['Crowd-flow screening', 'Walk-through gates and handheld scanners at every entry tier.'], ['Emergency response protocol', 'Rehearsed escalation paths coordinated with venue security.']].map(([t, d]) => (
+              {[['Exterior camera monitoring', 'Continuous CCTV coverage outside the stadium perimeter during match days.'], ['Live perimeter observation', 'Real-time monitoring of activity outside the venue.'], ['Coordinated alert escalation', 'Direct incident flagging and footage sharing with on-ground security authorities.']].map(([t, d]) => (
                 <li key={t} className="flex gap-3.5">
                   <span className="w-6 h-6 shrink-0 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mt-0.5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="w-3.5 h-3.5">{I.check}</svg></span>
                   <span className="text-[14.5px]"><strong className="text-ink">{t}</strong><span className="text-mute"> — {d}</span></span>
                 </li>
               ))}
             </ul>
-            <Link to="/solutions#rental" className="inline-flex bg-navy hover:bg-navy2 text-white font-display font-bold px-7 py-3.5 rounded-[10px] transition-colors">Discuss event security</Link>
+            <Link to="/solutions#rental" className="inline-flex bg-navy hover:bg-navy2 text-white font-display font-bold px-7 py-3.5 rounded-[10px] transition-colors">Discuss perimeter monitoring</Link>
           </Reveal>
         </div>
       </VideoBg>

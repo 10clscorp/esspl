@@ -13,7 +13,7 @@ export const SEARCH_INDEX = [
   },
   {
     category: 'Solutions & Engineering',
-    title: 'Generator & Fuel Telematics',
+    title: 'Fuel & Generator Monitoring',
     desc: 'Ultrasonic fuel sensing, theft detection algorithms, and genset health telemetry',
     to: '/solutions#fuel',
     keywords: 'fuel theft generator genset ultrasonic tank diesel sensor telemetry liter drain refill',

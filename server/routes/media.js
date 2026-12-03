@@ -35,8 +35,8 @@ function scanDirectory(dir, publicPrefix) {
 
 // GET /api/v1/media - List all assets
 router.get('/', (req, res) => {
-  const uploads = scanDirectory(uploadDir, './uploads')
-  const videos = scanDirectory(videoDir, './videos')
+  const uploads = scanDirectory(uploadDir, '/uploads')
+  const videos = scanDirectory(videoDir, '/videos')
   res.json({ files: [...uploads, ...videos].sort((a, b) => b.updatedAt - a.updatedAt) })
 })
 
@@ -46,7 +46,7 @@ router.post('/upload', requireAuth, upload.single('file'), (req, res) => {
     return res.status(400).json({ error: 'No file was uploaded' })
   }
 
-  const url = `./uploads/${req.file.filename}`
+  const url = `/uploads/${req.file.filename}`
   res.status(201).json({
     success: true,
     file: {
