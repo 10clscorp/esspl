@@ -299,6 +299,7 @@ export function Logo({ light = false }) {
 
 export default function Navbar() {
   const { settings } = useCMS()
+  const showEsstrack = settings?.esstrack_visible !== false
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [activeMenu, setActiveMenu] = useState(null) // 'solutions' | 'products' | 'about' | null
@@ -408,21 +409,23 @@ export default function Navbar() {
             </div>
 
             {/* ESS-TRACK DIRECT SECTION */}
-            <div className="relative h-full flex items-center">
-              <NavLink
-                to="/ess-track"
-                className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${isActive
-                    ? 'text-[#B35209] bg-[#FDF3E7] font-bold'
-                    : heroDark
-                      ? 'text-slate-200 hover:text-white hover:bg-white/10'
-                      : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
-                  }`
-                }
-              >
-                <span>ESS-Track</span>
-              </NavLink>
-            </div>
+            {showEsstrack && (
+              <div className="relative h-full flex items-center">
+                <NavLink
+                  to="/ess-track"
+                  className={({ isActive }) =>
+                    `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${isActive
+                      ? 'text-[#B35209] bg-[#FDF3E7] font-bold'
+                      : heroDark
+                        ? 'text-slate-200 hover:text-white hover:bg-white/10'
+                        : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
+                    }`
+                  }
+                >
+                  <span>ESS-Track</span>
+                </NavLink>
+              </div>
+            )}
 
             {/* 2. PRODUCTS (WITH CHEVRON) */}
             <div
@@ -912,45 +915,47 @@ export default function Navbar() {
               </div>
 
               {/* ESS-Track Mobile Direct */}
-              <div className="border-t border-slate-200 py-2 px-3">
-                <Link
-                  to="/ess-track"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-between py-2 font-display font-bold text-[15px] text-ink"
-                >
-                  <span>ESS-Track Telematics</span>
-                </Link>
-                <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pb-1">
+              {showEsstrack && (
+                <div className="border-t border-slate-200 py-2 px-3">
                   <Link
-                    to="/ess-track/packages"
+                    to="/ess-track"
                     onClick={() => setOpen(false)}
-                    className="text-[13px] text-mute py-1 hover:text-[#D46916]"
+                    className="flex items-center justify-between py-2 font-display font-bold text-[15px] text-ink"
                   >
-                    Packages &amp; Pricing
+                    <span>ESS-Track Telematics</span>
                   </Link>
-                  <Link
-                    to="/ess-track/hardware"
-                    onClick={() => setOpen(false)}
-                    className="text-[13px] text-mute py-1 hover:text-[#D46916]"
-                  >
-                    Hardware Specs
-                  </Link>
-                  <Link
-                    to="/ess-track/stories"
-                    onClick={() => setOpen(false)}
-                    className="text-[13px] text-mute py-1 hover:text-[#D46916]"
-                  >
-                    Recovery Cases
-                  </Link>
-                  <Link
-                    to="/ess-track/contact"
-                    onClick={() => setOpen(false)}
-                    className="text-[13px] text-mute py-1 hover:text-[#D46916]"
-                  >
-                    Contact &amp; Booking
-                  </Link>
+                  <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pb-1">
+                    <Link
+                      to="/ess-track/packages"
+                      onClick={() => setOpen(false)}
+                      className="text-[13px] text-mute py-1 hover:text-[#D46916]"
+                    >
+                      Packages &amp; Pricing
+                    </Link>
+                    <Link
+                      to="/ess-track/hardware"
+                      onClick={() => setOpen(false)}
+                      className="text-[13px] text-mute py-1 hover:text-[#D46916]"
+                    >
+                      Hardware Specs
+                    </Link>
+                    <Link
+                      to="/ess-track/stories"
+                      onClick={() => setOpen(false)}
+                      className="text-[13px] text-mute py-1 hover:text-[#D46916]"
+                    >
+                      Recovery Cases
+                    </Link>
+                    <Link
+                      to="/ess-track/contact"
+                      onClick={() => setOpen(false)}
+                      className="text-[13px] text-mute py-1 hover:text-[#D46916]"
+                    >
+                      Contact &amp; Booking
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Products Accordion */}
               <div className="drawer-link border-t border-slate-200 pt-1">

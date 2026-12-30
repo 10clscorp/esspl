@@ -34,7 +34,7 @@ import {
 
 
 // Admin Portal Imports
-import { CMSProvider } from './context/CMSContext.jsx'
+import { CMSProvider, useCMS } from './context/CMSContext.jsx'
 import { AdminAuthProvider } from './admin/context/AdminAuthContext.jsx'
 import AdminGuard from './admin/components/AdminGuard.jsx'
 import AdminLayout from './admin/components/AdminLayout.jsx'
@@ -82,7 +82,9 @@ function ScrollManager() {
 
 function AppContent() {
   const { pathname } = useLocation()
+  const { settings } = useCMS()
   const isAdmin = pathname.startsWith('/admin')
+  const showEsstrack = settings?.esstrack_visible !== false
 
   // In Admin section, hide public Navbar, Footer, and MobileBar
   if (isAdmin) {
@@ -137,11 +139,11 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/solutions" element={<Solutions />} />
-          <Route path="/ess-track" element={<ESSTrackHome />} />
-          <Route path="/ess-track/packages" element={<ESSTrackPackages />} />
-          <Route path="/ess-track/hardware" element={<ESSTrackHardware />} />
-          <Route path="/ess-track/stories" element={<ESSTrackStories />} />
-          <Route path="/ess-track/contact" element={<ESSTrackContact />} />
+          <Route path="/ess-track" element={showEsstrack ? <ESSTrackHome /> : <Navigate to="/" replace />} />
+          <Route path="/ess-track/packages" element={showEsstrack ? <ESSTrackPackages /> : <Navigate to="/" replace />} />
+          <Route path="/ess-track/hardware" element={showEsstrack ? <ESSTrackHardware /> : <Navigate to="/" replace />} />
+          <Route path="/ess-track/stories" element={showEsstrack ? <ESSTrackStories /> : <Navigate to="/" replace />} />
+          <Route path="/ess-track/contact" element={showEsstrack ? <ESSTrackContact /> : <Navigate to="/" replace />} />
           <Route path="/products" element={<Products />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<Blog />} />

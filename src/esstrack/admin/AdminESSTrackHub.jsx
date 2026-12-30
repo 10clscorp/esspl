@@ -13,10 +13,14 @@ import {
   Clock,
   CheckCircle2,
   AlertCircle,
-  Plus
+  Plus,
+  Eye,
+  EyeOff
 } from 'lucide-react'
+import { useCMS } from '../../context/CMSContext.jsx'
 
 export default function AdminESSTrackHub() {
+  const { refreshSettings } = useCMS()
   const [stats, setStats] = useState({
     orders: 0,
     pendingOrders: 0,
@@ -26,17 +30,24 @@ export default function AdminESSTrackHub() {
   })
   const [recentOrders, setRecentOrders] = useState([])
   const [loading, setLoading] = useState(true)
+  const [isVisible, setIsVisible] = useState(true)
+  const [togglingVisibility, setTogglingVisibility] = useState(false)
 
   useEffect(() => {
     async function loadData() {
       try {
         setLoading(true)
-        const [ordersRes, pkgsRes, storiesRes, faqsRes] = await Promise.all([
+        const [ordersRes, pkgsRes, storiesRes, faqsRes, settingsRes] = await Promise.all([
           apiFetch('/esstrack/admin/orders').catch(() => ({ orders: [] })),
           apiFetch('/esstrack/packages').catch(() => ({ packages: [] })),
           apiFetch('/esstrack/stories').catch(() => ({ stories: [] })),
-          apiFetch('/esstrack/faqs').catch(() => ({ faqs: [] }))
+          apiFetch('/esstrack/faqs').catch(() => ({ faqs: [] })),
+          apiFetch('/settings').catch(() => ({ settings: {} }))
         ])
+
+        if (settingsRes?.settings && typeof settingsRes.settings.esstrack_visible === 'boolean') {
+          setIsVisible(settingsRes.settings.esstrack_visible)
+        }
 
         const ordersList = ordersRes.orders || []
         const pendingCount = ordersList.filter(o => o.status === 'pending').length
@@ -118,6 +129,32 @@ export default function AdminESSTrackHub() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            type="button"
+            disabled={togglingVisibility}
+            onClick={async () => {
+              const next = !isVisible
+              setTogglingVisibility(true)
+              try {
+                await apiFetch('/settings/esstrack_visible', {
+                  method: 'PUT',
+                  body: JSON.stringify({ value: next })
+                })
+                setIsVisible(next)
+                refreshSettings?.()
+              } finally {
+                setTogglingVisibility(false)
+              }
+            }}
+            className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors border cursor-pointer disabled:opacity-60 ${
+              isVisible
+                ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
+                : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200'
+            }`}
+          >
+            {isVisible ? <Eye size={14} /> : <EyeOff size={14} />}
+            <span>{isVisible ? 'Frontend: Visible (Click to Hide)' : 'Frontend: Hidden (Click to Show)'}</span>
+          </button>
           <a
             href="#/ess-track"
             target="_blank"
@@ -136,6 +173,15 @@ export default function AdminESSTrackHub() {
           </Link>
         </div>
       </div>
+
+      {!isVisible && (
+        <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-3.5 flex items-center gap-3 text-amber-900 text-sm">
+          <EyeOff size={16} className="shrink-0 text-amber-600" />
+          <span>
+            <strong>ESS-Track is currently hidden from the frontend.</strong> The Navbar button, mobile menu links, and <code>/ess-track</code> routes are disabled for public visitors.
+          </span>
+        </div>
+      )}
 
       {/* KPI Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

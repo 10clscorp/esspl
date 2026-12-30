@@ -8,19 +8,20 @@ export function CMSProvider({ children }) {
   const [loading, setLoading] = useState(false)
 
   // Fetch global site settings on mount
-  useEffect(() => {
-    async function fetchSettings() {
-      try {
-        const res = await fetch('/api/v1/settings')
-        if (res.ok) {
-          const data = await res.json()
-          if (data?.settings) setSettings(data.settings)
-        }
-      } catch (e) {
-        // Fallback silently to static data if backend is offline
+  const refreshSettings = async () => {
+    try {
+      const res = await fetch('/api/v1/settings')
+      if (res.ok) {
+        const data = await res.json()
+        if (data?.settings) setSettings(data.settings)
       }
+    } catch (e) {
+      // Fallback silently to static data if backend is offline
     }
-    fetchSettings()
+  }
+
+  useEffect(() => {
+    refreshSettings()
   }, [])
 
   // Function to fetch sections for a page
@@ -48,7 +49,7 @@ export function CMSProvider({ children }) {
   }
 
   return (
-    <CMSContext.Provider value={{ settings, pagesCache, getPageSections }}>
+    <CMSContext.Provider value={{ settings, refreshSettings, pagesCache, getPageSections }}>
       {children}
     </CMSContext.Provider>
   )

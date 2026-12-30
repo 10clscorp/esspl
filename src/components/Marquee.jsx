@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useCMS } from '../context/CMSContext.jsx'
 
 export const SERVICES_MARQUEE = [
   {
@@ -60,7 +61,9 @@ export const SERVICES_MARQUEE = [
 ]
 
 export default function Marquee() {
-  const items = SERVICES_MARQUEE
+  const { settings } = useCMS()
+  const showEsstrack = settings?.esstrack_visible !== false
+  const items = showEsstrack ? SERVICES_MARQUEE : SERVICES_MARQUEE.filter(i => i.to !== '/ess-track')
 
   return (
     <div

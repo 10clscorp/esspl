@@ -3,10 +3,13 @@ import PageHero from '../components/PageHero.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { I } from '../components/Navbar.jsx'
 import { CORP } from '../data/site.js'
+import { useCMS } from '../context/CMSContext.jsx'
 
 const ESS_TRACK_LOGIN_URL = 'https://esstrack.esspl.com.pk/login'
 
 function ESSTrackCard() {
+  const { settings } = useCMS()
+  const showEsstrack = settings?.esstrack_visible !== false
   return (
     <Reveal className="bg-white border border-line rounded-[22px] shadow-[0_12px_36px_-12px_rgba(15,23,42,0.08)] overflow-hidden flex flex-col">
       <div className="p-7 sm:p-8 pb-0">
@@ -36,12 +39,14 @@ function ESSTrackCard() {
               <line x1="10" y1="14" x2="21" y2="3" />
             </svg>
           </a>
-          <Link
-            to="/ess-track"
-            className="w-full bg-white hover:bg-slate-50 border border-line text-ink2 font-display font-semibold text-[13.5px] rounded-[10px] py-2.5 px-4 transition-colors flex items-center justify-center"
-          >
-            View ESS-Track Plans &amp; Hardware
-          </Link>
+          {showEsstrack && (
+            <Link
+              to="/ess-track"
+              className="w-full bg-white hover:bg-slate-50 border border-line text-ink2 font-display font-semibold text-[13.5px] rounded-[10px] py-2.5 px-4 transition-colors flex items-center justify-center"
+            >
+              View ESS-Track Plans &amp; Hardware
+            </Link>
+          )}
         </div>
 
         <div className="space-y-2.5">
