@@ -85,7 +85,7 @@ export function runSeed() {
           { n: '02', t: 'Fleet Telematics · ESS Track', d: 'PTA-licensed GPS tracking with live maps, geofences, tamper detection, stolen-vehicle recovery and iOS/Android command apps.', img: './img/fleet-highway.jpg', to: '/solutions#fleet', tag: '14,200+ assets live' },
           { n: '03', t: 'Battery Tamper Detection', d: 'Real-time battery disconnect alerts, voltage drop sensing, and backup power tamper protection — instant SOC notification before power is cut.', img: './img/battery-tamper.jpg', to: '/solutions#battery', tag: 'Tamper logic armed' },
           { n: '04', t: 'Fire Protection & Life Safety', d: 'NFPA-aligned detection, suppression, fire risk audits and certified extinguisher supply & refilling.', img: './img/fire-panel.jpg', to: '/solutions#fire', tag: 'NFPA 72 / 10 / 101' },
-          { n: '05', t: 'Managed CCTV Rental', d: 'Zero-CapEx surveillance with 100% hardware replacement warranty and rapid swap-out SLA for multi-site enterprises.', img: './img/cctv-engineer.jpg', to: '/solutions#rental', tag: 'Zero CapEx' },
+          { n: '05', t: 'Managed CCTV Rental', d: 'Monthly CCTV camera rental with installation, ongoing maintenance, and fast camera replacement.', img: './img/cctv-engineer.jpg', to: '/solutions#rental', tag: 'Zero CapEx' },
           { n: '06', t: 'Identity, Access & Patrol', d: 'uFace302 multi-biometric terminals, centralized attendance and electronic guard-tour verification.', img: './img/screening.jpg', to: '/solutions#physical', tag: '<1s verification' },
         ]
       },
@@ -292,7 +292,7 @@ export function runSeed() {
       title: 'Managed CCTV Rental',
       tagline: 'Zero CapEx Enterprise Model',
       category: 'Security Systems',
-      description: 'Fully OPEX-based security cameras with guaranteed rapid swap-out SLA and free preventative maintenance.',
+      description: 'Monthly CCTV camera rental with installation, ongoing maintenance, and fast camera replacement.',
       features_json: JSON.stringify(['100% Hardware Replacement Warranty', '<4-Hour On-Site Field Swap SLA', 'Quarterly Preventive Lens Cleaning & Cable Audits', 'Predictable Fixed Monthly Subscription']),
       icon_name: 'Camera',
       image_url: './img/cctv-engineer.jpg',
