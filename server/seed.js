@@ -83,7 +83,7 @@ export function runSeed() {
         items: [
           { n: '01', t: 'Integrated Physical Security', d: 'Dahua CCTV engineering, intrusion & burglar alarms, walk-through gates and guard patrol verification — one designed perimeter, zero handovers.', img: './img/soc-wall.jpg', to: '/solutions#physical', tag: 'Design · Install · Monitor' },
           { n: '02', t: 'Fleet Telematics · ESS Track', d: 'PTA-licensed GPS tracking with live maps, geofences, tamper detection, stolen-vehicle recovery and iOS/Android command apps.', img: './img/fleet-highway.jpg', to: '/solutions#fleet', tag: '14,200+ assets live' },
-          { n: '03', t: 'Generator & Fuel Telematics', d: 'Ultrasonic tank sensing, fuel-theft alert logic and genset health telemetry — every litre accounted for, down to the last drop.', img: './img/genset.jpg', to: '/solutions#fuel', tag: 'Theft logic armed' },
+          { n: '03', t: 'Battery Tamper Detection', d: 'Real-time battery disconnect alerts, voltage drop sensing, and backup power tamper protection — instant SOC notification before power is cut.', img: './img/battery-tamper.jpg', to: '/solutions#battery', tag: 'Tamper logic armed' },
           { n: '04', t: 'Fire Protection & Life Safety', d: 'NFPA-aligned detection, suppression, fire risk audits and certified extinguisher supply & refilling.', img: './img/fire-panel.jpg', to: '/solutions#fire', tag: 'NFPA 72 / 10 / 101' },
           { n: '05', t: 'Managed CCTV Rental', d: 'Zero-CapEx surveillance with 100% hardware replacement warranty and rapid swap-out SLA for multi-site enterprises.', img: './img/cctv-engineer.jpg', to: '/solutions#rental', tag: 'Zero CapEx' },
           { n: '06', t: 'Identity, Access & Patrol', d: 'uFace302 multi-biometric terminals, centralized attendance and electronic guard-tour verification.', img: './img/screening.jpg', to: '/solutions#physical', tag: '<1s verification' },
@@ -102,7 +102,7 @@ export function runSeed() {
         lede: 'The same dashboards our clients open every morning — fleet, fuel, video and identity, unified.',
         streams: [
           { num: '01', title: 'Fleet Telematics', subtitle: 'PTA-Licensed GPS Command', stat: '14,200+ tracked', desc: 'Corridor geofencing, overspeed alarms, battery tamper detection, and nationwide recovery response around the clock.', to: '/solutions#fleet' },
-          { num: '02', title: 'Generator & Fuel', subtitle: 'Ultrasonic Tank Telemetry', stat: '±1% probe precision', desc: 'Instant theft drop detection, digital delivery challan validation, and live consumption auditing per kilowatt-hour.', to: '/solutions#fuel' },
+          { num: '02', title: 'Battery Tamper Detection', subtitle: 'Power-Cut & Voltage Telemetry', stat: '<2s tamper alert', desc: 'Instant battery disconnect alarms, voltage drop tracking, and backup-battery health monitoring across vehicles and remote sites.', to: '/solutions#battery' },
           { num: '03', title: 'Video Surveillance', subtitle: 'Managed Cloud CCTV', stat: '<4h swap SLA', desc: 'Multi-site synchronized live surveillance, perimeter tripwire verification, and guaranteed rapid hardware replacement.', to: '/solutions#rental' },
           { num: '04', title: 'Identity & Patrol', subtitle: 'Biometric Access Control', stat: '<0.8s verification', desc: 'ZKTeco facial recognition turnstiles, RFID credential logs, and synchronized guard tour electronic checkpoint auditing.', to: '/solutions#physical' },
         ]
@@ -267,13 +267,13 @@ export function runSeed() {
     },
     {
       id: 'srv_fuel_telematics',
-      title: 'Generator & Fuel Telematics',
-      tagline: 'Ultrasonic Tank Precision',
+      title: 'Battery Tamper Detection',
+      tagline: 'Power-Cut & Voltage Telemetry',
       category: 'Telematics',
-      description: 'Non-invasive ultrasonic fuel sensors, digital challan reconciliation, instant theft drop alerts, and kWh consumption audits.',
-      features_json: JSON.stringify(['±1% Sensor Precision Calibration', 'Drop-in-Tank Real-Time Notification', 'Run-Hours vs Litres Correlation', 'Automated Daily Generator Fuel Audits']),
+      description: 'Real-time battery disconnect alarms, voltage drop tracking, and backup power tamper protection with instant SOC notification.',
+      features_json: JSON.stringify(['Instant Battery Disconnect Alerts', 'Internal Backup Battery Failover', 'Continuous Voltage Health Monitoring', 'GPS-Tagged Tamper Event Logs']),
       icon_name: 'Gauge',
-      image_url: './img/genset.jpg',
+      image_url: './img/battery-tamper.jpg',
       sort_order: 3
     },
     {

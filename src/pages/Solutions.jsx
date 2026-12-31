@@ -88,9 +88,9 @@ export default function Solutions() {
           cta={{ to: '/contact', label: 'Request tracker demo' }} />
       </div>
 
-      <Split id="fuel" img="./img/genset.jpg" eyebrow="Fuel &amp; generator monitoring" title={'Fuel you can\naccount for.'}
-        copy="Ultrasonic tank sensing and theft-alert logic for standby power you actually control — down to the litre."
-        checks={['Non-contact ultrasonic level sensing (±1%, no tank drilling)', 'Theft logic: sudden drop with genset OFF triggers SMS + SOC call', 'Consumption vs kWh output benchmarking per site', 'Genset health: battery, oil pressure, coolant, auto-start logging']}
+      <Split id="battery" img="./img/battery-tamper.jpg" eyebrow="Battery tamper detection" title={'Every battery,\nprotected.'}
+        copy="Instant tamper alerts, voltage-drop monitoring, and backup power supervision for vehicles, telecom cabinets, and industrial sites."
+        checks={['Immediate SMS & SOC alert on main battery disconnect or cable cut', 'Internal backup battery failover keeps tracking & telemetry live', 'Continuous voltage health and low-battery threshold alerts', 'Tamper logs with timestamp, GPS coordinates, and dispatch escalation']}
         cta={{ to: '/contact', label: 'Talk to an engineer' }} />
 
       <section id="fire" className="py-[90px] bg-navy text-white scroll-mt-24">

@@ -12,11 +12,11 @@ export const TRENDING_QUESTIONS = [
     ],
   },
   {
-    q: 'How does the generator ultrasonic fuel theft system work?',
-    answer: 'Ultrasonic sensors mount externally to fuel tanks without drilling. Proprietary theft logic analyzes fuel drop velocity and genset run state, triggering immediate SOC dispatch, SMS alerts, and tamper logs to eliminate pilferage.',
+    q: 'How does Battery Tamper Detection work?',
+    answer: 'Our smart telemetry modules continuously monitor main battery voltage and terminal continuity. Any unauthorized disconnect, cable cut, or sudden voltage drop immediately triggers backup-battery operation, an instant SOC alert, SMS notification, and tamper event logging.',
     links: [
-      { title: 'Fuel & Generator Monitoring', to: '/solutions#fuel' },
-      { title: 'Fuel Savings & ROI Calculator', to: '/#roi' },
+      { title: 'Battery Tamper Detection', to: '/solutions#battery' },
+      { title: 'Request Technical Survey', to: '/contact' },
     ],
   },
   {
@@ -64,10 +64,10 @@ const SEARCHABLE_ITEMS = [
   },
   {
     type: 'Solution',
-    title: 'Fuel & Generator Monitoring',
-    desc: 'Ultrasonic fuel sensing, theft detection algorithms, and genset telemetry',
-    to: '/solutions#fuel',
-    keywords: 'fuel theft generator genset ultrasonic tank diesel sensor telemetry liter drain refill',
+    title: 'Battery Tamper Detection',
+    desc: 'Instant battery disconnect alarms, voltage-drop sensing, and backup power telemetry',
+    to: '/solutions#battery',
+    keywords: 'battery tamper detection disconnect power cut voltage backup alarm telemetry',
   },
   {
     type: 'Solution',

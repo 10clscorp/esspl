@@ -41,11 +41,11 @@ const SEARCH_DATABASE = [
   },
   {
     type: 'Solution',
-    title: 'Fuel & Generator Monitoring',
-    desc: 'Ultrasonic tank sensing, fuel theft detection algorithms, and genset health telemetry',
-    to: '/solutions#fuel',
-    badge: 'Theft Logic',
-    keywords: 'fuel theft generator genset ultrasonic tank diesel sensor telemetry liter drain refill',
+    title: 'Battery Tamper Detection',
+    desc: 'Instant battery disconnect alarms, voltage-drop sensing, and backup power telemetry',
+    to: '/solutions#battery',
+    badge: 'Tamper Logic',
+    keywords: 'battery tamper detection disconnect power cut voltage backup alarm telemetry',
   },
   {
     type: 'Solution',

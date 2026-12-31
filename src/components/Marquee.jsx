@@ -46,10 +46,10 @@ export const SERVICES_MARQUEE = [
   },
   {
     num: '07',
-    name: 'FUEL & GENERATOR MONITORING',
-    subtitle: 'ULTRASONIC SENSING & THEFT LOGIC',
-    tag: 'ULTRASONIC MONITORING',
-    to: '/solutions#fuel',
+    name: 'BATTERY TAMPER DETECTION',
+    subtitle: 'POWER-CUT ALERTS & VOLTAGE TELEMETRY',
+    tag: 'TAMPER PROTECTION',
+    to: '/solutions#battery',
   },
   {
     num: '08',

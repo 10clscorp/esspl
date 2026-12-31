@@ -40,7 +40,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-[14px]">
               <li><Link className="hover:text-white transition-colors" to="/solutions#physical">Integrated Physical Security</Link></li>
               <li><Link className="hover:text-white transition-colors" to="/solutions#fleet">Fleet Telematics · ESS Track</Link></li>
-              <li><Link className="hover:text-white transition-colors" to="/solutions#fuel">Fuel &amp; Generator Monitoring</Link></li>
+              <li><Link className="hover:text-white transition-colors" to="/solutions#battery">Battery Tamper Detection</Link></li>
               <li><Link className="hover:text-white transition-colors" to="/solutions#fire">Fire Protection &amp; Life Safety</Link></li>
               <li><Link className="hover:text-white transition-colors" to="/solutions#rental">Managed CCTV Rental</Link></li>
               <li><Link className="hover:text-white transition-colors" to="/it-consultancy">Enterprise IT &amp; Software</Link></li>

@@ -13,10 +13,10 @@ export const SEARCH_INDEX = [
   },
   {
     category: 'Solutions & Engineering',
-    title: 'Fuel & Generator Monitoring',
-    desc: 'Ultrasonic fuel sensing, theft detection algorithms, and genset health telemetry',
-    to: '/solutions#fuel',
-    keywords: 'fuel theft generator genset ultrasonic tank diesel sensor telemetry liter drain refill',
+    title: 'Battery Tamper Detection',
+    desc: 'Instant battery disconnect alarms, voltage-drop sensing, and backup power tamper alerts',
+    to: '/solutions#battery',
+    keywords: 'battery tamper detection disconnect power cut voltage backup alarm telemetry',
   },
   {
     category: 'Solutions & Engineering',

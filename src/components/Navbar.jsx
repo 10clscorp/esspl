@@ -138,9 +138,9 @@ const SOLUTIONS_NESTED = [
         to: '/solutions#fleet',
       },
       {
-        t: 'Fuel & Generator Monitoring',
-        d: 'Ultrasonic non-intrusive fuel sensors with real-time drop alerts to eliminate fuel pilferage.',
-        to: '/solutions#fuel',
+        t: 'Battery Tamper Detection',
+        d: 'Real-time battery disconnect, power-cut, and voltage-drop alerts with instant SOC notification.',
+        to: '/solutions#battery',
       },
       {
         t: 'Stolen Vehicle Recovery (SVR)',

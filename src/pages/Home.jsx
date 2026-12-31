@@ -47,7 +47,7 @@ const WORDS = ['SOFTWARE & CLOUD.', 'IT INFRASTRUCTURE.', 'ENTERPRISE ERP.', 'SE
 const SERVICES = [
   { n: '01', t: 'Integrated Physical Security', d: 'Dahua CCTV engineering, intrusion & burglar alarms, walk-through gates and guard patrol verification — one designed perimeter, zero handovers.', img: './img/soc-wall.jpg', to: '/solutions#physical', tag: 'Design · Install · Monitor' },
   { n: '02', t: 'Fleet Telematics · ESS Track', d: 'PTA-licensed GPS tracking with live maps, geofences, tamper detection, stolen-vehicle recovery and iOS/Android command apps.', img: './img/fleet-highway.jpg', to: '/solutions#fleet', tag: '24/7 Live Tracking' },
-  { n: '03', t: 'Fuel & Generator Monitoring', d: 'Ultrasonic tank sensing, fuel-theft alert logic and genset health telemetry — every litre accounted for, down to the last drop.', img: './img/genset.jpg', to: '/solutions#fuel', tag: 'Theft logic armed' },
+  { n: '03', t: 'Battery Tamper Detection', d: 'Real-time battery disconnect alerts, voltage drop sensing, and backup power tamper protection — instant SOC notification before power is cut.', img: './img/battery-tamper.jpg', to: '/solutions#battery', tag: 'Tamper logic armed' },
   { n: '04', t: 'Fire Protection & Life Safety', d: 'NFPA-aligned detection, suppression, fire risk audits and certified extinguisher supply & refilling.', img: './img/fire-panel.jpg', to: '/solutions#fire', tag: 'NFPA 72 / 10 / 101' },
   { n: '05', t: 'Managed CCTV Rental', d: 'Zero-CapEx surveillance with 100% hardware replacement warranty and rapid swap-out SLA for multi-site enterprises.', img: './img/cctv-engineer.jpg', to: '/solutions#rental', tag: 'Zero CapEx' },
   { n: '06', t: 'Identity, Access & Patrol', d: 'uFace302 multi-biometric terminals, centralized attendance and electronic guard-tour verification.', img: './img/screening.jpg', to: '/solutions#physical', tag: '<1s verification' },
@@ -64,11 +64,11 @@ const ECOSYSTEM_STREAMS = [
   },
   {
     num: '02',
-    title: 'Fuel & Generator Monitoring',
-    subtitle: 'Ultrasonic Tank Telemetry',
-    stat: '±1% probe precision',
-    desc: 'Instant theft drop detection, digital delivery challan validation, and live consumption auditing per kilowatt-hour.',
-    to: '/solutions#fuel',
+    title: 'Battery Tamper Detection',
+    subtitle: 'Power-Cut & Voltage Telemetry',
+    stat: '<2s tamper alert',
+    desc: 'Instant battery disconnect alarms, voltage drop tracking, and backup-battery health monitoring across vehicles and remote sites.',
+    to: '/solutions#battery',
   },
   {
     num: '03',
