@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -12,6 +12,19 @@ export default function VideoBg({ src, poster, className = '', overlay = true, o
   const wrapRef = useRef(null)
   const videoRef = useRef(null)
   const [isReady, setIsReady] = useState(false)
+  const [playlistIdx, setPlaylistIdx] = useState(0)
+
+  const playlist = Array.isArray(src) ? src.filter(Boolean) : null
+  const isPlaylist = Boolean(playlist && playlist.length > 1)
+  const activeSrc = playlist ? playlist[playlistIdx % playlist.length] : src
+  const posClass = /\b(absolute|fixed|sticky)\b/.test(className) ? '' : 'relative'
+
+  useEffect(() => {
+    const el = videoRef.current
+    if (!el) return
+    el.load()
+    el.play().catch(() => {})
+  }, [activeSrc])
 
   useLayoutEffect(() => {
     if (!scrubScale || !videoRef.current) return
@@ -27,7 +40,7 @@ export default function VideoBg({ src, poster, className = '', overlay = true, o
   }, [scrubScale])
 
   return (
-    <div ref={wrapRef} className={`relative overflow-hidden ${className}`}>
+    <div ref={wrapRef} className={`${posClass} overflow-hidden ${className}`}>
       <div className="absolute inset-0">
         {poster && (
           <div
@@ -38,11 +51,15 @@ export default function VideoBg({ src, poster, className = '', overlay = true, o
         <video
           ref={videoRef}
           className={`w-full h-full object-cover video-grade will-change-transform transition-opacity duration-700 ${isReady ? 'opacity-100' : 'opacity-0'}`}
-          src={src}
+          src={activeSrc}
           poster={poster}
+          onLoadedData={() => setIsReady(true)}
           onPlaying={() => setIsReady(true)}
-          onCanPlayThrough={() => setIsReady(true)}
-          autoPlay muted loop playsInline preload="auto"
+          onCanPlay={() => setIsReady(true)}
+          onEnded={() => {
+            if (isPlaylist) setPlaylistIdx((i) => (i + 1) % playlist.length)
+          }}
+          autoPlay muted loop={!isPlaylist} playsInline preload="auto"
         />
       </div>
       {overlay && (

@@ -20,8 +20,8 @@ export default function PageHero({ video, poster, image, crumb, title, lede, bad
   return (
     <header ref={ref} className="relative bg-navy text-white overflow-hidden -mt-[76px]">
       {bg}
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(11,25,44,.82) 0%,rgba(11,25,44,.68) 55%,rgba(11,25,44,.9) 100%)' }} />
-      {video && <div className="absolute inset-0" style={{ background: 'linear-gradient(100deg,rgba(11,25,44,.55) 0%,transparent 70%)' }} />}
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,rgba(11,25,44,.58) 0%,rgba(11,25,44,.42) 55%,rgba(11,25,44,.72) 100%)' }} />
+      {video && <div className="absolute inset-0" style={{ background: 'linear-gradient(100deg,rgba(11,25,44,.38) 0%,transparent 70%)' }} />}
       <div className="relative z-[2] max-w-[1280px] mx-auto px-6 pt-[170px] pb-[70px]">
         <nav className="ph-el flex items-center gap-2.5 text-[13px] font-semibold text-slate-400 mb-6">
           <Link to="/" className="hover:text-white transition-colors">Home</Link>

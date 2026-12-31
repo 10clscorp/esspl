@@ -45,7 +45,7 @@ function useHeroIntro(ref) {
 const WORDS = ['SOFTWARE & CLOUD.', 'IT INFRASTRUCTURE.', 'ENTERPRISE ERP.', 'SECURITY SYSTEMS.']
 
 const SERVICES = [
-  { n: '01', t: 'Integrated Physical Security', d: 'Dahua CCTV engineering, intrusion & burglar alarms, walk-through gates and guard patrol verification — one designed perimeter, zero handovers.', img: './img/soc-wall.jpg', to: '/solutions#physical', tag: 'Design · Install · Monitor' },
+  { n: '01', t: 'Integrated Physical Security', d: 'Dahua CCTV engineering, intrusion & burglar alarms, walk-through gates and guard patrol verification — one designed perimeter, zero handovers.', img: './img/monitoring-room.jpg', to: '/solutions#physical', tag: 'Design · Install · Monitor' },
   { n: '02', t: 'Fleet Telematics · ESS Track', d: 'PTA-licensed GPS tracking with live maps, geofences, tamper detection, stolen-vehicle recovery and iOS/Android command apps.', img: './img/fleet-highway.jpg', to: '/solutions#fleet', tag: '24/7 Live Tracking' },
   { n: '03', t: 'Battery Tamper Detection', d: 'Real-time battery disconnect alerts, voltage drop sensing, and backup power tamper protection — instant SOC notification before power is cut.', img: './img/battery-tamper.jpg', to: '/solutions#battery', tag: 'Tamper logic armed' },
   { n: '04', t: 'Fire Protection & Life Safety', d: 'NFPA-aligned detection, suppression, fire risk audits and certified extinguisher supply & refilling.', img: './img/fire-panel.jpg', to: '/solutions#fire', tag: 'NFPA 72 / 10 / 101' },
@@ -748,7 +748,7 @@ export default function Home() {
         title="Deployed where uptime and security matter"
         panels={[
           { img: './img/it/it-software-house.jpg', tag: 'SOFTWARE & APIS', title: 'Custom B2B client portals', text: 'Bespoke web applications, REST/GraphQL gateways, and operational dashboards tailored to enterprise workflows.' },
-          { img: './img/it/it-cloud-servers.jpg', tag: 'CLOUD & VIRTUALIZATION', title: 'High-availability server racks', text: 'VMware, Proxmox, and PostgreSQL clusters with automated off-site encrypted disaster recovery.' },
+          { img: './img/it/it-cloud-servers.jpg', tag: 'IT INFRASTRUCTURE', title: 'Reliable office servers & backups', text: 'Clean server rack setup, secure business data storage, and automated daily backups to keep your company running smoothly.' },
           { img: './img/it/it-erp-dashboard.jpg', tag: 'ENTERPRISE ERP', title: 'Supply-chain & inventory sync', text: 'Multi-branch warehouse inventory, procurement GRN automation, and biometric payroll integration.' },
           { img: './img/fleet-highway.jpg', tag: 'TELEMATICS', title: 'Nationwide fleet command', text: 'Commercial fleets and prime movers reporting live to the Karachi SOC — geofences, tamper detection and recovery ops around the clock.' },
           { img: './img/stadium.jpg', tag: 'PERIMETER MONITORING', title: 'PSL Outside Stadium Coverage', text: 'Dedicated exterior CCTV camera monitoring outside National Stadium Karachi during major tournament fixtures.' },

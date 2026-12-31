@@ -7,6 +7,7 @@ import ParallaxImage from '../components/ParallaxImage.jsx'
 import VideoBg from '../components/VideoBg.jsx'
 import { I } from '../components/Navbar.jsx'
 import { CORP } from '../data/site.js'
+import { useCMS } from '../context/CMSContext.jsx'
 
 function Check({ children, amber = false }) {
   return (
@@ -47,13 +48,15 @@ function Split({ id, flip, img, eyebrow, title, copy, checks, cta, amber }) {
 }
 
 const MATRIX = [
-  ['Fire Detection & Alarm', 'Addressable & conventional panels, smoke/heat detectors, manual call points', 'NFPA 72'],
-  ['Fire Suppression', 'Extinguisher cylinders, clean agents for server rooms, hydrant accessories', 'NFPA 10 / 13 / 2001'],
-  ['Fire Risk Auditing', 'Physical survey, hazard & fuel-load classification, egress review', 'NFPA 101'],
-  ['Extinguisher Supply & Refill', 'ABC dry powder, CO₂ and foam units — supplied, installed, certified, refilled', 'NFPA 10'],
+  ['Fire Detection & Alarm', 'Addressable & conventional alarm panels, smoke/heat detectors, and manual call points', 'Detection'],
+  ['Fire Suppression', 'Fire extinguishers, server room suppression systems, and hydrant accessories', 'Suppression'],
+  ['Site Safety Walkthrough', 'On-site layout check for detector placement, exit signage, and extinguisher coverage', 'Assessment'],
+  ['Extinguisher Supply & Setup', 'ABC dry powder, CO₂, and foam units supplied and mounted across your facility', 'Equipment'],
 ]
 
 export default function Solutions() {
+  const { settings } = useCMS()
+  const showEsstrack = settings?.esstrack_visible !== false
   const [faqs, setFaqs] = useState([])
   const [openFaq, setOpenFaq] = useState(null)
 
@@ -70,19 +73,20 @@ export default function Solutions() {
   return (
     <>
       <PageHero
-        video="./videos/hero-industrial.mp4" poster="./img/hero-industrial-poster.jpg"
+        video={['./videos/hero-industrial.mp4', './videos/hero-industrial1.mp4', './videos/hero-industrial2.mp4']}
+        poster="./img/hero-industrial-poster.jpg"
         crumb="Solutions" title="Engineered systems across every operational layer."
-        lede="Five disciplines, one accountable team. Surveyed, installed and monitored by ESSPL engineers, backed by our 24/7 Karachi SOC."
+        lede="Enterprise IT, custom software, physical security, fleet telematics, battery tamper detection, and fire safety — surveyed, installed, and monitored by one accountable team."
         badges={['PTA Licensed', 'SECP Registered', '24/7 SOC']}
       />
 
-      <Split id="physical" img="./img/soc-wall.jpg" eyebrow="Physical security" title={'One engineered\nperimeter.'}
+      <Split id="physical" img="./img/monitoring-room.jpg" eyebrow="Physical security" title={'One engineered\nperimeter.'}
         copy="Dahua CCTV, intrusion alarms, walk-through screening and guard verification designed as a single integrated system."
         checks={['Site survey & camera mapping before anything is specified', 'Dahua IP/analog 2MP–5MP with 4K NVR and structured cabling', 'ESF-500 multi-zone gates + MD-3003B1 handheld screening', 'Electronic guard-tour verification with exception reporting']}
         cta={{ to: '/products', label: 'Browse the hardware' }} />
 
       <div className="bg-paper border-y border-line">
-        <Split id="fleet" flip img="./img/fleet-highway.jpg" eyebrow="Fleet telematics · ESS Track" title={'Every asset,\nlive.'}
+        <Split id="fleet" flip img="./img/fleet-highway.jpg" eyebrow={showEsstrack ? 'Fleet telematics · ESS Track' : 'Fleet telematics'} title={'Every asset,\nlive.'}
           copy="PTA-licensed GPS telematics with a human-monitored SOC, stolen-vehicle recovery and iOS/Android command apps."
           checks={['Live GPS with 4-second updates and 90-day route replay', 'Geofence zones with instant entry/exit alerts', 'Battery tamper & power-cut detection', 'SOC-verified remote immobilization and recovery ops']}
           cta={{ to: '/contact', label: 'Request tracker demo' }} />
@@ -95,11 +99,11 @@ export default function Solutions() {
 
       <section id="fire" className="py-[90px] bg-navy text-white scroll-mt-24">
         <div className="max-w-[1280px] mx-auto px-6">
-          <SectionHead dark amber eyebrow="Fire & life safety" title={'Compliance you can\nshow an auditor.'} lede="Detection, suppression, risk audits and certified refilling — designed against NFPA standards." />
+          <SectionHead dark amber eyebrow="Fire & life safety" title={'Practical fire protection\nfor your facility.'} lede="Fire detection alarms, suppression equipment, and on-site safety setup for offices, warehouses, and industrial sites." />
           <Reveal>
             <div className="border border-white/10 rounded-2xl overflow-hidden bg-white/[0.03]">
               <div className="hidden md:grid grid-cols-[1fr_1.6fr_1fr] bg-white/[0.05] text-[11px] font-bold tracking-[0.12em] uppercase text-slate-400">
-                <div className="p-5">System</div><div className="p-5">What ESSPL delivers</div><div className="p-5">Standard</div>
+                <div className="p-5">System</div><div className="p-5">What ESSPL delivers</div><div className="p-5">Scope</div>
               </div>
               {MATRIX.map(([s, d, std]) => (
                 <div key={s} className="grid md:grid-cols-[1fr_1.6fr_1fr] border-t border-white/10 hover:bg-white/[0.04] transition-colors">
@@ -122,10 +126,17 @@ export default function Solutions() {
         </div>
       </section>
 
-      <Split id="rental" flip img="./img/cctv-engineer.jpg" eyebrow="Managed CCTV rental" title={'Security as a\nmanaged outcome.'}
-        copy="Zero-CapEx surveillance for multi-site enterprises. Cameras, NVR, cabling and installation bundled into one predictable monthly OpEx."
-        checks={['100% hardware replacement warranty — no repair bills, ever', 'Rapid swap-out SLA with on-call ESSPL engineers', 'Cloud health diagnostics with proactive fault tickets', 'From PKR 14,999/mo — final quote after free site survey']}
-        cta={{ to: '/contact', label: 'Get a rental quote' }} />
+      <Split id="it" img="./img/it/it-server-software.jpg" eyebrow="IT &amp; Software" title={'IT infrastructure &\ncustom software.'}
+        copy="Managed outsourced IT infrastructure, custom web & mobile apps with backend portals, custom ERP development, office networking, and IT auditing."
+        checks={['Managed Outsourced IT Infrastructure & Office Networking', 'Mobile & Web Applications with Complete Backend Portals', 'Custom ERP Development for inventory, billing, and payroll', 'Practical IT Auditing across assets, access, and backups']}
+        cta={{ to: '/it-consultancy', label: 'Explore IT services' }} />
+
+      <div className="bg-paper border-t border-line">
+        <Split id="rental" flip img="./img/cctv-engineer.jpg" eyebrow="Managed CCTV rental" title={'Reliable CCTV cameras\non monthly rental.'}
+          copy="Monthly CCTV camera rental with installation, ongoing maintenance, and fast camera replacement."
+          checks={['Complete camera, NVR, and cabling installation included', 'Ongoing maintenance and regular camera health checks', 'Fast replacement of any faulty camera at no repair cost', 'Fixed monthly rental plan — final quote after free site survey']}
+          cta={{ to: '/contact', label: 'Get a rental quote' }} />
+      </div>
 
       {/* ================= COMPLIANCE & ENGINEERING FAQS ================= */}
       {faqs.length > 0 && (

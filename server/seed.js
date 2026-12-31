@@ -81,7 +81,7 @@ export function runSeed() {
         title: 'One partner\nfor the full security stack',
         lede: 'From the perimeter fence to the cloud dashboard — surveyed, installed and monitored by a single accountable team.',
         items: [
-          { n: '01', t: 'Integrated Physical Security', d: 'Dahua CCTV engineering, intrusion & burglar alarms, walk-through gates and guard patrol verification — one designed perimeter, zero handovers.', img: './img/soc-wall.jpg', to: '/solutions#physical', tag: 'Design · Install · Monitor' },
+          { n: '01', t: 'Integrated Physical Security', d: 'Dahua CCTV engineering, intrusion & burglar alarms, walk-through gates and guard patrol verification — one designed perimeter, zero handovers.', img: './img/monitoring-room.jpg', to: '/solutions#physical', tag: 'Design · Install · Monitor' },
           { n: '02', t: 'Fleet Telematics · ESS Track', d: 'PTA-licensed GPS tracking with live maps, geofences, tamper detection, stolen-vehicle recovery and iOS/Android command apps.', img: './img/fleet-highway.jpg', to: '/solutions#fleet', tag: '14,200+ assets live' },
           { n: '03', t: 'Battery Tamper Detection', d: 'Real-time battery disconnect alerts, voltage drop sensing, and backup power tamper protection — instant SOC notification before power is cut.', img: './img/battery-tamper.jpg', to: '/solutions#battery', tag: 'Tamper logic armed' },
           { n: '04', t: 'Fire Protection & Life Safety', d: 'NFPA-aligned detection, suppression, fire risk audits and certified extinguisher supply & refilling.', img: './img/fire-panel.jpg', to: '/solutions#fire', tag: 'NFPA 72 / 10 / 101' },
@@ -251,7 +251,7 @@ export function runSeed() {
       description: 'Dahua CCTV engineering, intrusion alarms, walk-through metal detectors, and electronic guard patrol verification.',
       features_json: JSON.stringify(['Dahua 4K ColorVu Turret & Bullet Cameras', 'Multi-Zone Walk-Through Gates', 'Perimeter Infrared Beam Intrusion Alarms', 'Centralized Security Operations Center (SOC) Uplink']),
       icon_name: 'ShieldCheck',
-      image_url: './img/soc-wall.jpg',
+      image_url: './img/monitoring-room.jpg',
       sort_order: 1
     },
     {
