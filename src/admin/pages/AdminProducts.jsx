@@ -11,8 +11,11 @@ import {
   Star,
   PackageCheck,
   PackageX,
-  X
+  X,
+  Eye,
+  EyeOff
 } from 'lucide-react'
+import { useCMS } from '../../context/CMSContext.jsx'
 
 const CATEGORIES = [
   { id: 'all', label: 'All Categories' },
@@ -25,11 +28,24 @@ const CATEGORIES = [
 ]
 
 export default function AdminProducts() {
+  const { refreshSettings } = useCMS()
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [selectedCat, setSelectedCat] = useState('all')
   const [search, setSearch] = useState('')
   const [toast, setToast] = useState(null)
+  const [productsVisible, setProductsVisible] = useState(true)
+  const [togglingVisibility, setTogglingVisibility] = useState(false)
+
+  useEffect(() => {
+    apiFetch('/settings')
+      .then((res) => {
+        if (res?.settings && typeof res.settings.products_visible === 'boolean') {
+          setProductsVisible(res.settings.products_visible)
+        }
+      })
+      .catch(() => {})
+  }, [])
 
   // Edit / Create modal state
   const [modalOpen, setModalOpen] = useState(false)
@@ -227,14 +243,55 @@ export default function AdminProducts() {
           </p>
         </div>
 
-        <button
-          onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer shrink-0"
-        >
-          <Plus size={16} />
-          <span>Add New Hardware</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            type="button"
+            disabled={togglingVisibility}
+            onClick={async () => {
+              const next = !productsVisible
+              setTogglingVisibility(true)
+              try {
+                await apiFetch('/settings/products_visible', {
+                  method: 'PUT',
+                  body: JSON.stringify({ value: next })
+                })
+                setProductsVisible(next)
+                refreshSettings?.()
+                showToast(next ? 'Products & Hardware Hub are now visible on the frontend.' : 'Products & Hardware Hub hidden from the frontend.')
+              } catch (err) {
+                showToast(err.message, 'error')
+              } finally {
+                setTogglingVisibility(false)
+              }
+            }}
+            className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer disabled:opacity-60 ${
+              productsVisible
+                ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
+                : 'bg-rose-50 hover:bg-rose-100 text-rose-700 border-rose-200'
+            }`}
+          >
+            {productsVisible ? <Eye size={15} /> : <EyeOff size={15} />}
+            <span>{productsVisible ? 'Frontend: Visible (Click to Hide)' : 'Frontend: Hidden (Click to Show)'}</span>
+          </button>
+
+          <button
+            onClick={openCreateModal}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer shrink-0"
+          >
+            <Plus size={16} />
+            <span>Add New Hardware</span>
+          </button>
+        </div>
       </div>
+
+      {!productsVisible && (
+        <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-3.5 flex items-center gap-3 text-amber-900 text-sm">
+          <EyeOff size={16} className="shrink-0 text-amber-600" />
+          <span>
+            <strong>Products &amp; Hardware Hub are currently hidden from the frontend.</strong> The Navbar link, Homepage Hardware Hub section, Footer link, and <code>/products</code> page are hidden for public visitors.
+          </span>
+        </div>
+      )}
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">

@@ -300,6 +300,7 @@ export function Logo({ light = false }) {
 export default function Navbar() {
   const { settings } = useCMS()
   const showEsstrack = settings?.esstrack_visible !== false
+  const showProducts = settings?.products_visible !== false
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [activeMenu, setActiveMenu] = useState(null) // 'solutions' | 'products' | 'about' | null
@@ -428,28 +429,30 @@ export default function Navbar() {
             )}
 
             {/* 2. PRODUCTS (WITH CHEVRON) */}
-            <div
-              className="relative h-full flex items-center"
-              onMouseEnter={() => handleMouseEnter('products')}
-            >
-              <NavLink
-                to="/products"
-                className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${activeMenu === 'products' || isActive
-                    ? 'text-electric bg-sky-50/70'
-                    : heroDark
-                      ? 'text-slate-200 hover:text-white hover:bg-white/10'
-                      : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
-                  }`
-                }
+            {showProducts && (
+              <div
+                className="relative h-full flex items-center"
+                onMouseEnter={() => handleMouseEnter('products')}
               >
-                <span>Products</span>
-                <SamsaraChevron
-                  rotated={activeMenu === 'products'}
-                  className={activeMenu === 'products' ? 'text-electric' : heroDark ? 'text-slate-300' : 'text-slate-500'}
-                />
-              </NavLink>
-            </div>
+                <NavLink
+                  to="/products"
+                  className={({ isActive }) =>
+                    `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-display font-semibold text-[14.5px] transition-colors ${activeMenu === 'products' || isActive
+                      ? 'text-electric bg-sky-50/70'
+                      : heroDark
+                        ? 'text-slate-200 hover:text-white hover:bg-white/10'
+                        : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100'
+                    }`
+                  }
+                >
+                  <span>Products</span>
+                  <SamsaraChevron
+                    rotated={activeMenu === 'products'}
+                    className={activeMenu === 'products' ? 'text-electric' : heroDark ? 'text-slate-300' : 'text-slate-500'}
+                  />
+                </NavLink>
+              </div>
+            )}
 
             {/* 3. BLOG */}
             <NavLink
@@ -958,44 +961,46 @@ export default function Navbar() {
               )}
 
               {/* Products Accordion */}
-              <div className="drawer-link border-t border-slate-200 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setMobileSection(mobileSection === 'products' ? null : 'products')}
-                  className="w-full flex items-center justify-between py-3 px-3 rounded font-medium text-[15px] text-slate-900 hover:bg-slate-50 cursor-pointer"
-                >
-                  <span>Products</span>
-                  <SamsaraChevron rotated={mobileSection === 'products'} />
-                </button>
-                {mobileSection === 'products' && (
-                  <div className="pl-4 pr-2 pb-2 space-y-1 bg-slate-50 rounded mb-2">
-                    <Link
-                      to="/products?cat=cams"
-                      className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric"
-                    >
-                      Cameras and Video
-                    </Link>
-                    <Link
-                      to="/products?cat=recorders"
-                      className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric"
-                    >
-                      Recorders & Storage
-                    </Link>
-                    <Link
-                      to="/products?cat=network"
-                      className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric"
-                    >
-                      Network & Connectivity
-                    </Link>
-                    <Link
-                      to="/products?cat=screening"
-                      className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric"
-                    >
-                      Access & Screening
-                    </Link>
-                  </div>
-                )}
-              </div>
+              {showProducts && (
+                <div className="drawer-link border-t border-slate-200 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setMobileSection(mobileSection === 'products' ? null : 'products')}
+                    className="w-full flex items-center justify-between py-3 px-3 rounded font-medium text-[15px] text-slate-900 hover:bg-slate-50 cursor-pointer"
+                  >
+                    <span>Products</span>
+                    <SamsaraChevron rotated={mobileSection === 'products'} />
+                  </button>
+                  {mobileSection === 'products' && (
+                    <div className="pl-4 pr-2 pb-2 space-y-1 bg-slate-50 rounded mb-2">
+                      <Link
+                        to="/products?cat=cams"
+                        className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric"
+                      >
+                        Cameras and Video
+                      </Link>
+                      <Link
+                        to="/products?cat=recorders"
+                        className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric"
+                      >
+                        Recorders & Storage
+                      </Link>
+                      <Link
+                        to="/products?cat=network"
+                        className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric"
+                      >
+                        Network & Connectivity
+                      </Link>
+                      <Link
+                        to="/products?cat=screening"
+                        className="block py-2 text-[13.5px] font-medium text-slate-700 hover:text-electric"
+                      >
+                        Access & Screening
+                      </Link>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* About Accordion (Company & Careers) */}
               <div className="drawer-link border-t border-slate-200 pt-1">

@@ -13,6 +13,7 @@ function Soc({ d, label, href = '#' }) {
 
 export default function Footer() {
   const { settings } = useCMS()
+  const showProducts = settings?.products_visible !== false
   const address = settings?.headquarters_address || CORP.address
   const phone = settings?.phone_primary || '+92 21 34330887-89'
   const dispatch = settings?.dispatch_number || CORP.dispatch.join(' · ')
@@ -50,7 +51,9 @@ export default function Footer() {
             <h4 className="text-white text-[12px] font-bold tracking-[0.14em] uppercase mb-5">Company</h4>
             <ul className="space-y-2.5 text-[14px]">
               <li><Link className="hover:text-white transition-colors" to="/about">About ESSPL</Link></li>
-              <li><Link className="hover:text-white transition-colors" to="/products">Hardware Catalog</Link></li>
+              {showProducts && (
+                <li><Link className="hover:text-white transition-colors" to="/products">Hardware Catalog</Link></li>
+              )}
               <li><Link className="hover:text-white transition-colors" to="/blog">Blog &amp; Field Intelligence</Link></li>
               <li>
                 <a

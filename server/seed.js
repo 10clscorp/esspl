@@ -246,7 +246,7 @@ export function runSeed() {
     {
       id: 'srv_physical_security',
       title: 'Integrated Physical Security',
-      tagline: 'Perimeter Defense & AI Vision',
+      tagline: 'CCTV & Site Security',
       category: 'Security Systems',
       description: 'Dahua CCTV engineering, intrusion alarms, walk-through metal detectors, and electronic guard patrol verification.',
       features_json: JSON.stringify(['Dahua 4K ColorVu Turret & Bullet Cameras', 'Multi-Zone Walk-Through Gates', 'Perimeter Infrared Beam Intrusion Alarms', 'Centralized Security Operations Center (SOC) Uplink']),

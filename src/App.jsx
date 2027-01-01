@@ -85,6 +85,7 @@ function AppContent() {
   const { settings } = useCMS()
   const isAdmin = pathname.startsWith('/admin')
   const showEsstrack = settings?.esstrack_visible !== false
+  const showProducts = settings?.products_visible !== false
 
   // In Admin section, hide public Navbar, Footer, and MobileBar
   if (isAdmin) {
@@ -144,7 +145,7 @@ function AppContent() {
           <Route path="/ess-track/hardware" element={showEsstrack ? <ESSTrackHardware /> : <Navigate to="/" replace />} />
           <Route path="/ess-track/stories" element={showEsstrack ? <ESSTrackStories /> : <Navigate to="/" replace />} />
           <Route path="/ess-track/contact" element={showEsstrack ? <ESSTrackContact /> : <Navigate to="/" replace />} />
-          <Route path="/products" element={<Products />} />
+          <Route path="/products" element={showProducts ? <Products /> : <Navigate to="/" replace />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<Blog />} />
           <Route path="/about" element={<About />} />

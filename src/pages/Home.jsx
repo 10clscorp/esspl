@@ -11,7 +11,7 @@ import ParallaxImage from '../components/ParallaxImage.jsx'
 import ImageScrubSection from '../components/ImageScrubSection.jsx'
 import { I } from '../components/Navbar.jsx'
 import { PRODUCTS, TESTIMONIALS, getProductImage } from '../data/site.js'
-import { useCMSSection } from '../context/CMSContext.jsx'
+import { useCMS, useCMSSection } from '../context/CMSContext.jsx'
 
 /* ---------- headline word rotator ---------- */
 function Rotator({ words }) {
@@ -537,6 +537,8 @@ function ProductRail() {
 }
 
 export default function Home() {
+  const { settings } = useCMS()
+  const showProducts = settings?.products_visible !== false
   const heroRef = useRef(null)
   useHeroIntro(heroRef)
 
@@ -786,12 +788,14 @@ export default function Home() {
 
 
       {/* ================= PRODUCTS ================= */}
-      <section className="py-[110px]">
-        <div className="max-w-[1280px] mx-auto px-6">
-          <SectionHead eyebrow="Hardware hub" title={'Specified honestly.\nInstalled properly.'} lede="Genuine Dahua, ZKTeco and screening hardware with full specs and CE approval." />
-          <ProductRail />
-        </div>
-      </section>
+      {showProducts && (
+        <section className="py-[110px]">
+          <div className="max-w-[1280px] mx-auto px-6">
+            <SectionHead eyebrow="Hardware hub" title={'Specified honestly.\nInstalled properly.'} lede="Genuine Dahua, ZKTeco and screening hardware with full specs and CE approval." />
+            <ProductRail />
+          </div>
+        </section>
+      )}
 
       {/* ================= ROI ================= */}
       <section className="py-[85px] bg-paper border-y border-line">
